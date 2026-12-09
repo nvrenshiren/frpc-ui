@@ -28,7 +28,7 @@ desktop（Tauri 2 WebView）
 
 - 多连接配置管理；隧道搜索、筛选、创建、编辑及批量启停。
 - TCP、UDP、HTTP、HTTPS、STCP、SUDP、XTCP、TCPMUX，以及相应 provider、visitor 配置。
-- frpc 版本下载、导入、校验、选择与删除；连接配置、TOML 导入导出、分享与重置。
+- frpc 版本下载、导入、校验、选择与删除；连接配置支持 TOML 导入导出、含关联隧道的 JSON 文件导入导出、分享与重置。JSON 默认省略凭据，导入会新增停止状态的连接及其全部隧道。
 - 日志、运行状态、自启动、静默启动、自动连接、托盘、单实例与中英双语。
 - `prototypes/frpc-ui` 保留用于设计追溯；生产实现只位于 `apps/desktop`。
 - 桌面启动和注册状态来自真实 frpc 日志；浏览器中的连接状态和下载进度是模拟反馈，不展示虚构流量、带宽或延迟。

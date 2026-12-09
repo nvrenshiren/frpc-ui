@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import {
   ConfigError,
   createShareUri,
+  exportProfileJson,
   exportProfileToml,
   hasConfigurationCredentials,
   getConfigurationFileReferences,
@@ -17,7 +18,7 @@ import { useAppStore } from "../store";
 import { desktopHost, errorMessage } from "../desktop";
 import { Badge, Button, Checkbox, Dialog, Field, Input, Select } from "./ui";
 
-type Mode = "export" | "import" | "share";
+type Mode = "export" | "json-export" | "import" | "share";
 
 export function ConfigExchange({
   profile,
@@ -91,11 +92,17 @@ function ExchangeSession({
         value:
           mode === "share"
             ? createShareUri(currentProfile, currentTunnels, includeCredentials)
-            : exportProfileToml(
-                currentProfile,
-                currentTunnels,
-                includeCredentials,
-              ),
+            : mode === "json-export"
+              ? exportProfileJson(
+                  currentProfile,
+                  currentTunnels,
+                  includeCredentials,
+                )
+              : exportProfileToml(
+                  currentProfile,
+                  currentTunnels,
+                  includeCredentials,
+                ),
         error: "",
       };
     } catch (error) {
@@ -164,7 +171,42 @@ function ExchangeSession({
     }
     setReading(true);
     try {
-      setSource(await file.text());
+      const contents = await file.text();
+      setSource(contents);
+      if (contents.trimStart().startsWith("{")) {
+        try {
+          const payload: unknown = JSON.parse(contents);
+          if (payload && typeof payload === "object" && !Array.isArray(payload)) {
+            const importedProfile = (payload as { profile?: unknown }).profile;
+            if (
+              importedProfile &&
+              typeof importedProfile === "object" &&
+              !Array.isArray(importedProfile)
+            ) {
+              const importedName = (importedProfile as { name?: unknown })
+                .name;
+              const importedVersion = (importedProfile as { version?: unknown })
+                .version;
+              if (typeof importedName === "string" && importedName.trim()) {
+                setName(
+                  uniqueProfileName(
+                    importedName,
+                    useAppStore.getState().profiles,
+                  ),
+                );
+              }
+              if (
+                typeof importedVersion === "string" &&
+                installed.some((item) => item.version === importedVersion)
+              ) {
+                setVersion(importedVersion);
+              }
+            }
+          }
+        } catch {
+          // The import preview below reports malformed JSON.
+        }
+      }
       setSelectedFile({ name: file.name, size: file.size });
     } catch {
       setFileError(
@@ -194,14 +236,22 @@ function ExchangeSession({
   }
 
   function download() {
-    const blob = new Blob([output.value], { type: "text/plain;charset=utf-8" });
+    const isJson = mode === "json-export";
+    const extension = isJson ? "json" : "toml";
+    const blob = new Blob([output.value], {
+      type: isJson ? "application/json;charset=utf-8" : "text/plain;charset=utf-8",
+    });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${currentProfile.name.replace(/[<>:"/\\|?*\x00-\x1f]/g, "_") || "frpc"}.toml`;
+    link.download = `${currentProfile.name.replace(/[<>:"/\\|?*\x00-\x1f]/g, "_") || "frpc"}.${extension}`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast.success(t("TOML 文件已生成", "TOML file generated"));
+    toast.success(
+      isJson
+        ? t("JSON 配置文件已生成", "JSON configuration file generated")
+        : t("TOML 文件已生成", "TOML file generated"),
+    );
   }
 
   async function saveImport() {
@@ -275,6 +325,13 @@ function ExchangeSession({
             onValueChange={(value) => setMode(value as Mode)}
             options={[
               { value: "export", label: t("导出 TOML", "Export TOML") },
+              {
+                value: "json-export",
+                label: t(
+                  "导出 JSON（完整连接）",
+                  "Export JSON (full connection)",
+                ),
+              },
               { value: "import", label: t("导入配置", "Import configuration") },
               { value: "share", label: t("生成分享链接", "Create share link") },
             ]}
@@ -303,8 +360,8 @@ function ExchangeSession({
                 label={t("使用已安装版本", "Installed frpc version")}
                 htmlFor="exchange-version"
                 hint={t(
-                  "TOML 不包含 frpc 版本；请明确选择。",
-                  "TOML contains no frpc version; select one explicitly.",
+                  "导入会使用下方选择的已安装版本；JSON 中的原版本仅供参考。",
+                  "Import uses the installed version selected below; the original JSON version is informational.",
                 )}
               >
                 <Select
@@ -320,7 +377,7 @@ function ExchangeSession({
               </Field>
             </div>
             <Field
-              label={t("读取 TOML 文件", "Read a TOML file")}
+              label={t("读取 TOML 或 JSON 文件", "Read a TOML or JSON file")}
               htmlFor="exchange-file"
               error={fileError}
             >
@@ -333,7 +390,7 @@ function ExchangeSession({
                   ref={fileInput}
                   type="file"
                   hidden
-                  accept=".toml,text/plain"
+                  accept=".toml,.json,text/plain,application/json"
                   disabled={reading}
                   onChange={(event) => void readFile(event)}
                 />
@@ -344,8 +401,8 @@ function ExchangeSession({
                   onClick={() => fileInput.current?.click()}
                   aria-label={
                     selectedFile
-                      ? t("重新选择 TOML 文件", "Choose another TOML file")
-                      : t("选择文件：TOML 配置", "Choose file: TOML configuration")
+                      ? t("重新选择配置文件", "Choose another configuration file")
+                      : t("选择 TOML 或 JSON 配置文件", "Choose a TOML or JSON configuration file")
                   }
                 >
                   {reading ? (
@@ -369,15 +426,15 @@ function ExchangeSession({
                           `已读取 · ${(selectedFile.size / 1024).toFixed(1)} KB`,
                           `Loaded · ${(selectedFile.size / 1024).toFixed(1)} KB`,
                         )
-                      : t(".toml 文件 · 最大 1 MB", ".toml files · Up to 1 MB")}
+                      : t(".toml / .json 文件 · 最大 1 MB", ".toml / .json files · Up to 1 MB")}
                   </span>
                 </div>
               </div>
             </Field>
             <Field
               label={t(
-                "TOML 文本或 frpc-ui 分享链接",
-                "TOML text or a frpc-ui share link",
+                "TOML、JSON 或 frpc-ui 分享链接",
+                "TOML, JSON or a frpc-ui share link",
               )}
               htmlFor="exchange-source"
               error={preview.error}
@@ -513,8 +570,8 @@ function ExchangeSession({
               <p>
                 {includeCredentials
                   ? t(
-                      "敏感配置：输出会包含已填写的凭据。分享链接只是编码，没有加密。",
-                      "Sensitive configuration: supplied credentials will be included. Share links are encoded, not encrypted.",
+                      "敏感配置：输出会包含已填写的凭据。JSON 文件和分享链接均未加密，请妥善保管。",
+                      "Sensitive configuration: supplied credentials will be included. JSON files and share links are not encrypted; store them carefully.",
                     )
                   : t(
                       "默认移除 Token、OIDC 密钥、密码、认证文件来源，以及可能包含凭据的 Header 和元数据；使用前可能需要补填。",
@@ -528,7 +585,12 @@ function ExchangeSession({
                     "frp:// 使用 frpc-ui 的结构化分享格式，不支持旧客户端格式。保留停用隧道，导入时需选择已安装版本。",
                     "frp:// uses frpc-ui’s structured format; legacy formats are not supported. Disabled tunnels are retained. Select an installed version when importing.",
                   )
-                : t(
+                : mode === "json-export"
+                  ? t(
+                      `JSON 包含当前连接及其全部 ${currentTunnels.length} 条隧道配置（包括停用项），不包含运行状态。`,
+                      `JSON contains this connection and all ${currentTunnels.length} related tunnel configs, including disabled ones; runtime state is excluded.`,
+                    )
+                  : t(
                     `导出当前连接已启用的 ${currentTunnels.filter((tunnel) => tunnel.enabled).length} 条隧道。端口范围展开为标准配置，不包含停用隧道。证书路径仅写入配置，不验证本机文件。`,
                     `Exports ${currentTunnels.filter((tunnel) => tunnel.enabled).length} enabled tunnels for this connection. Port ranges expand into standard entries. Disabled tunnels are excluded. Certificate paths are not checked against local files.`,
                   )}
@@ -537,7 +599,9 @@ function ExchangeSession({
               label={
                 mode === "share"
                   ? t("分享链接", "Share link")
-                  : t("现代 frpc TOML", "Modern frpc TOML")
+                  : mode === "json-export"
+                    ? t("完整连接 JSON", "Full connection JSON")
+                    : t("现代 frpc TOML", "Modern frpc TOML")
               }
               htmlFor="exchange-output"
               error={output.error}
@@ -565,14 +629,16 @@ function ExchangeSession({
                 <Copy size={15} />
                 {t("复制", "Copy")}
               </Button>
-              {mode === "export" && (
+              {(mode === "export" || mode === "json-export") && (
                 <Button
                   variant="primary"
                   onClick={download}
                   disabled={!output.value}
                 >
                   <Download size={15} />
-                  {t("下载 TOML", "Download TOML")}
+                  {mode === "json-export"
+                    ? t("下载 JSON", "Download JSON")
+                    : t("下载 TOML", "Download TOML")}
                 </Button>
               )}
             </div>
