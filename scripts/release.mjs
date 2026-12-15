@@ -104,8 +104,8 @@ async function readJson(root, relative) {
 export async function readRepositoryVersions(root = repositoryRoot) {
   root = await canonicalRoot(root);
   const [pkg, lock, cargo] = await Promise.all([
-    readJson(root, 'apps/desktop/package.json'),
-    readJson(root, 'apps/desktop/package-lock.json'),
+    readJson(root, 'frontend/package.json'),
+    readJson(root, 'frontend/package-lock.json'),
     fs.readFile(await safePath(root, 'Cargo.toml'), 'utf8'),
   ]);
   let inWorkspacePackage = false;

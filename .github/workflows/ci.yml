@@ -60,9 +60,6 @@ jobs:
     needs: plan
     runs-on: windows-latest
     timeout-minutes: 60
-    defaults:
-      run:
-        working-directory: apps/desktop
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -71,7 +68,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: apps/desktop/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
       - name: Install Rust checks
         run: |
           rustup toolchain install stable --profile minimal --component clippy
@@ -84,10 +81,11 @@ jobs:
             target/debug
             target/release
             ~/AppData/Local/tauri
-          key: rust-windows-${{ hashFiles('Cargo.lock', 'apps/desktop/package-lock.json') }}
+          key: rust-windows-${{ hashFiles('Cargo.lock', 'frontend/package-lock.json') }}
           restore-keys: rust-windows-
-      - run: npm ci
+      - run: npm run frontend:install
       - run: npm test
+      - run: npm run build
       - name: Rust tests
         run: cargo +stable test --locked --workspace
       - name: Rust workspace check
@@ -95,14 +93,14 @@ jobs:
       - name: Desktop Clippy
         run: cargo +stable clippy --locked --workspace --all-targets -- -D warnings
       - name: Prepare Tauri build version
-        run: node ../../scripts/release.mjs prepare
+        run: node scripts/release.mjs prepare
       - name: Build executable and NSIS installer
-        run: npm run desktop:build -- --ci --config ../../artifacts/tauri-release.json -- --locked
+        run: npm run tauri -- build --ci --config artifacts/tauri-release.json -- --locked
       - name: Verify executable version
         shell: pwsh
         run: |
-          $plan = Get-Content ../../artifacts/release-plan.json -Raw | ConvertFrom-Json
-          $version = (Get-Item ../../target/release/frpc-ui-desktop.exe).VersionInfo.ProductVersion
+          $plan = Get-Content artifacts/release-plan.json -Raw | ConvertFrom-Json
+          $version = (Get-Item target/release/frpc-ui-desktop.exe).VersionInfo.ProductVersion
           if ($version -ne $plan.version) { throw "Executable version mismatch: $version / $($plan.version)" }
       - name: Ensure WebView2 Runtime
         shell: pwsh
@@ -133,18 +131,18 @@ jobs:
       - name: Release startup and IPC smoke
         run: npm run test:desktop:smoke
       - name: Package release assets and checksums
-        run: node ../../scripts/release.mjs package
+        run: node scripts/release.mjs package
       - name: Verify packaged portable executable
         shell: pwsh
         run: |
-          $assets = @(Get-ChildItem ../../artifacts/release -Filter '*-windows-x64.exe')
+          $assets = @(Get-ChildItem artifacts/release -Filter '*-windows-x64.exe')
           if ($assets.Count -ne 1) { throw 'Expected exactly one portable executable.' }
           npm run test:desktop:smoke -- $assets[0].FullName
           if ($LASTEXITCODE -ne 0) { throw 'Packaged executable smoke failed.' }
       - name: NSIS fresh installation smoke
         shell: pwsh
         run: |
-          $installers = @(Get-ChildItem ../../artifacts/release -Filter '*-windows-x64-setup.exe')
+          $installers = @(Get-ChildItem artifacts/release -Filter '*-windows-x64-setup.exe')
           if ($installers.Count -ne 1) { throw 'Expected exactly one NSIS installer.' }
           $installDirectory = Join-Path $env:RUNNER_TEMP 'frpc-ui-install-smoke'
           $install = Start-Process -FilePath $installers[0].FullName -ArgumentList '/S',"/D=$installDirectory" -Wait -PassThru -WindowStyle Hidden

@@ -38,13 +38,13 @@
 
 ## 可复现命令
 
-在 `apps/desktop`：
+在仓库根目录执行
 
 ```powershell
-npm ci
+npm run frontend:install
 npm test
 npm run build
-node scripts/generate-frpc-config-docs.mjs
+node frontend/scripts/generate-frpc-config-docs.mjs
 npm run desktop:build:exe
 npm run test:desktop:smoke
 ```

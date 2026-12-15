@@ -2,39 +2,39 @@
 name: frpc-ui
 description: "逐科高密度网络控制台"
 colors:
-  primary-dark: "#519f77"
-  primary-hover-dark: "#77b292"
-  primary-active-dark: "#51896c"
-  primary-foreground-dark: "#141414"
-  primary-light: "#167c4b"
-  primary-hover-light: "#2d8558"
-  primary-active-light: "#0b5735"
-  action-primary-light: "#167c4b"
-  action-primary-hover-light: "#2d8558"
-  success-text-light: "#368011"
+  primary-dark: "#4fbc95"
+  primary-hover-dark: "#78d1af"
+  primary-active-dark: "#419577"
+  primary-foreground-dark: "#101B20"
+  primary-light: "#007957"
+  primary-hover-light: "#158561"
+  primary-active-light: "#00523d"
+  action-primary-light: "#007957"
+  action-primary-hover-light: "#158561"
+  success-text-light: "#378211"
   success-text-dark: "#49aa19"
-  background-dark: "#141414"
-  foreground-dark: "oklch(0.985 0 0)"
-  surface-dark: "#1f1f1f"
-  secondary-dark: "oklch(0.269 0 0)"
-  muted-foreground-dark: "oklch(0.708 0 0)"
-  border-dark: "oklch(1 0 0 / 10%)"
-  border-strong-dark: "oklch(1 0 0 / 15%)"
-  background-light: "#ffffff"
-  foreground-light: "oklch(0.145 0 0)"
-  surface-light: "#fff"
+  background-dark: "#101B20"
+  foreground-dark: "#EDF5F7"
+  surface-dark: "#19282E"
+  secondary-dark: "#283B43"
+  muted-foreground-dark: "#A8BAC3"
+  border-dark: "#283B43"
+  border-strong-dark: "#40545D"
+  background-light: "#FFFFFF"
+  foreground-light: "#13232B"
+  surface-light: "#FFFFFF"
   primary-foreground-light: "#fff"
-  secondary-light: "oklch(0.97 0 0)"
-  muted-foreground-light: "oklch(0.556 0 0)"
-  border-light: "oklch(0.922 0 0)"
-  border-strong-light: "oklch(0.922 0 0)"
-  info-dark: "#4486e3"
+  secondary-light: "#F6F8FA"
+  muted-foreground-light: "#546570"
+  border-light: "#E2E8EC"
+  border-strong-light: "#CDD6DC"
+  info-dark: "#4e8de4"
   info-light: "#1369e2"
   warning-dark: "#d89614"
-  warning-light: "#96670c"
-  destructive-dark: "#e0595a"
+  warning-light: "#98690c"
+  destructive-dark: "#e26465"
   destructive-light: "#ca3d3f"
-  danger-text-dark: "#e0595a"
+  danger-text-dark: "#e26465"
   danger-text-light: "#ca3d3f"
   action-danger: "#d44143"
   action-danger-hover: "#bb5856"
@@ -42,12 +42,12 @@ colors:
   action-danger-active-light: "#d9363e"
   action-danger-light: "#d54042"
   action-danger-hover-light: "#bb5856"
-  accent-dark: "#1f2c25"
-  accent-foreground-dark: "#519f77"
-  sidebar-dark: "oklch(0.205 0 0)"
-  accent-light: "#ecefed"
-  accent-foreground-light: "#167c4b"
-  sidebar-light: "oklch(0.985 0 0)"
+  accent-dark: "#103A32"
+  accent-foreground-dark: "#4fbc95"
+  sidebar-dark: "#091114"
+  accent-light: "#E2F6EE"
+  accent-foreground-light: "#007957"
+  sidebar-light: "#F6F8FA"
   success-soft-dark: "#162312"
   success-soft-light: "#f6ffed"
   warning-soft-dark: "#2b2111"
@@ -64,59 +64,59 @@ colors:
   scrollbar-track-light: "rgb(15 23 42 / 0.045)"
 typography:
   headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei UI\", \"Noto Sans\", sans-serif"
+    fontFamily: '"Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif'
     fontSize: "27px"
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: "-0.035em"
   headline-compact:
-    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei UI\", \"Noto Sans\", sans-serif"
+    fontFamily: '"Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif'
     fontSize: "24px"
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: "-0.035em"
   title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei UI\", \"Noto Sans\", sans-serif"
+    fontFamily: '"Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif'
     fontSize: "20px"
     fontWeight: 600
     lineHeight: 1.5
   title-record:
-    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei UI\", \"Noto Sans\", sans-serif"
+    fontFamily: '"Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif'
     fontSize: "15px"
     fontWeight: 550
     lineHeight: 1.5
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei UI\", \"Noto Sans\", sans-serif"
+    fontFamily: '"Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif'
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.5
   body-compact:
-    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei UI\", \"Noto Sans\", sans-serif"
+    fontFamily: '"Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif'
     fontSize: "12px"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei UI\", \"Noto Sans\", sans-serif"
+    fontFamily: '"Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif'
     fontSize: "14px"
     fontWeight: 500
     lineHeight: 1.5
   label-compact:
-    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei UI\", \"Noto Sans\", sans-serif"
+    fontFamily: '"Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif'
     fontSize: "12px"
     fontWeight: 400
     lineHeight: 1.5
   mono:
-    fontFamily: "ui-monospace, \"SFMono-Regular\", Consolas, \"Liberation Mono\", Menlo, monospace"
+    fontFamily: '"Cascadia Code", Consolas, "Liberation Mono", monospace'
     fontSize: "11px"
     fontWeight: 400
     lineHeight: 1.5
   mono-index:
-    fontFamily: "ui-monospace, \"SFMono-Regular\", Consolas, \"Liberation Mono\", Menlo, monospace"
+    fontFamily: '"Cascadia Code", Consolas, "Liberation Mono", monospace'
     fontSize: "10px"
     fontWeight: 400
     lineHeight: 1.5
   mono-editor:
-    fontFamily: "ui-monospace, \"SFMono-Regular\", Consolas, \"Liberation Mono\", Menlo, monospace"
+    fontFamily: '"Cascadia Code", Consolas, "Liberation Mono", monospace'
     fontSize: "11px"
     fontWeight: 400
     lineHeight: 1.7
@@ -325,18 +325,18 @@ components:
 
 将 frpc 管理体验重新组织成精密、可信且易扫描的网络控制台。路线取自 `ui-ux-pro-max` 针对 network admin console 的 Real-Time / Operations Landing、Glassmorphism 和高密度规则，并按桌面运维任务裁剪：保留数据快照与操作工作区，不使用营销式叙事、滚动动画、虚构图表或非官方奢华配色。采用 `D:\Work\dawi\design` 的逐科 / whzhuke 设计系统 2.0.0（COHESION 为主题配置的内部标识）、shadcn/ui New York / Neutral 基础和 Radix 交互，variance 7、motion 3、density 8。
 
-系统的气质是科技、克制和可靠。页面只使用逐科设计系统派生的中性色表面、品牌绿色和语义状态色；状态始终带文字，不以颜色单独表达。画布光晕与细网格取自设计系统正式 `canvasAtmosphere`，选择性玻璃质感只用于顶部导航；Card、表格和表单保持清晰不透明的阅读表面。地址、版本、计数与日志使用系统等宽字体。
+系统的气质是科技、克制和可靠。页面只使用逐科设计系统派生的中性色表面、品牌绿色和语义状态色；状态始终带文字，不以颜色单独表达。工作区使用逐科冷色底与轻玻璃导航，品牌识别集中在逐科 W 和连接状态上；Card、表格和表单保持清晰不透明的阅读表面。地址、版本、计数与日志使用系统等宽字体。
 
-当前主题由内部 COHESION 配置生成的 `theme/shadcn-tokens.json` 派生；适配与共享组件状态集中于 `apps/desktop/src/index.css`、`apps/desktop/src/components/ui.tsx` 与 `apps/desktop/src/components/select.tsx`。应用使用 Lucide 网络图标作为产品标识，遵循逐科 / whzhuke 命名，不把 COHESION 当作公司名称或用户可见品牌。桌面采用横向主导航；“资源”内聚连接与隧道，“诊断”和“版本”独立进入，设置由顶部工具入口打开。原型保留用于设计追溯。真实桌面状态来自 Rust 快照，浏览器演示不能作为进程运行验证。
+当前主题由内部 COHESION 配置生成的 `theme/shadcn-tokens.json` 派生；适配与共享组件状态集中于 `frontend/src/theme/tokens.css`、`frontend/src/index.css`、`frontend/src/components/ui/index.ts` 与 `frontend/src/components/ui/select.tsx`。应用显示官方 W 图形及产品名，遵循逐科 / whzhuke 命名，不把 COHESION 当作公司名称或用户可见品牌。桌面采用横向主导航；“资源”内聚连接与隧道，“诊断”和“版本”独立进入，设置由顶部工具入口打开。原型保留用于设计追溯。真实桌面状态来自 Rust 快照，浏览器演示不能作为进程运行验证。
 
 后续 UI 设计与修改应配合 `ui-ux-pro-max`：按具体产品场景、React 技术栈及响应式／无障碍问题检索，并先判断结果是否适用于本桌面运维工具。该技能提供辅助审视，不作为第二套品牌或 token 来源；颜色、组件基础和品牌表达仍以逐科 / whzhuke 设计系统及本项目约定为准。没有匹配建议时明确使用通用 UX 原则，不将不相关搜索结果写成项目规范。
 
-应用图标源仍为 `apps/desktop/app-icon.svg`；PNG/ICO 等衍生尺寸由官方 Tauri CLI 导出，来源与再生成命令记录在 `apps/desktop/src-tauri/icons/PROVENANCE.md`。窗口内使用独立产品标识，不把 Logo 资产色用作状态文字。
+应用图标源仍为 `frontend/app-icon.svg`；PNG/ICO 等衍生尺寸由官方 Tauri CLI 导出，来源与再生成命令记录在 `crates/desktop/icons/PROVENANCE.md`。窗口内使用逐科 W 图形与产品名，不把 Logo 资产色用作状态文字。
 
 **Key Characteristics:**
 
 - 逐科 / whzhuke 深色与浅色主题共用同一套语义角色。
-- 逐科品牌画布与轻玻璃顶部导航形成克制的科技质感。
+- 服务端确认环显示确认数量及总量，所有计数都来自同一份运行快照。
 - 高密度控件、稳定列与局部表格滚动支持连续维护。
 - 运行快照、连接清单、最近事件和隧道摘要集中呈现；资源页通过次级导航切换连接与隧道登记表。
 - 状态同时使用颜色与文字；键盘焦点清楚可见。
@@ -353,7 +353,7 @@ components:
 
 ### Neutral
 
-- **Neutral 工作底**：`background-*` 承担页面、日志和配置文本的基础画布。
+- **Neutral 工作底**：`sidebar-*` 承担工作区底色，`background-*` 用于日志与配置文本。
 - **记录表面**：`surface-*` 对应卡面与 popover 共用的语义值，覆盖连接记录、登记表、设置与对话框。
 - **次级底色**：`secondary-*` 用于输入、表头、悬停与提示区域。
 - **主文字 / 辅助文字**：`foreground-*` 承担对象名和正文；`muted-foreground-*` 承担地址、说明、次要状态和列头。
@@ -385,9 +385,13 @@ Sidecar 的 tonal ramps 是由当前颜色衍生的预览色阶；它们不是�
 
 ## Layout
 
-桌面采用顶部横向导航与独立内容画布；内容区最大宽度 1660px。顶部固定使用轻玻璃层呈现产品标识、运行总览/资源/诊断/版本导航、服务端确认数量，以及设置、主题、语言和帮助操作。980px 以下导航移至第二行，680px 以下压缩工具和留白。标题、工具和工作区留白依据任务调整，控件、表头与记录使用更小步骤。实际间距集中在 CSS 的组件规则中，frontmatter 不假定这些值已经是独立 CSS spacing 变量。
+桌面版使用独立的 34px 应用标题栏，左侧通过 Tauri 拖动区域提供拖动和双击放大，右侧提供最小化、最大化 / 还原和关闭。关闭仍经过宿主既有托盘偏好。浏览器隐藏标题栏，并在页面标题旁显示演示模式。普通内容禁止选取，输入与编辑区保留原生选择。日志和等宽技术值支持选择复制。诊断页可复制或下载筛选结果。
 
-画布使用逐科主题正式 `canvasAtmosphere` 的主题对应光晕和细网格，纹理保持在内容后方，不承担数据或操作意义。运行总览以紧凑快照呈现连接总数、运行中、待应用和异常数；下方用连接清单呈现地址、进程、服务端确认、版本、隧道数、运行时长和错误，旁列最近事件与隧道摘要。进程状态与服务端登录确认分开表达，信息来自当前快照，不生成流量或带宽指标。“资源”页通过次级导航切换连接和隧道；搜索、筛选、选择和批量动作紧邻登记表。版本和日志使用相同的稳定数据登记语言与局部水平滚动。
+应用标识在浅色和深色中分别使用逐科设计系统的原色、白色文件，使用 2:1 裁切窗口完整呈现 W 图形，标注产品名与逐科 / whzhuke。主题值按 `theme/shadcn-tokens.json` 及 `tokens/tokens.json` 更新至 `frontend/src/theme/tokens.css`，各主题的语义角色与上方颜色表同步维护。
+
+桌面采用顶部横向导航与独立内容画布；内容区最大宽度 1660px。顶部固定使用轻玻璃层呈现产品标识、运行总览/资源/诊断/版本导航、服务端确认数量，以及设置、主题、语言和帮助操作。980px 及以下导航移至第二行，680px 及以下压缩工具和留白。标题、工具和工作区留白依据任务调整，控件、表头与记录使用更小步骤。实际间距集中在 CSS 的组件规则中，frontmatter 不假定这些值已经是独立 CSS spacing 变量。
+
+总览页的服务端确认环使用固定深色表面和暗色主题主色，弧长等于服务端已确认数量占连接总数的比例，无连接时显示空环。其余页面在顶栏显示对应计数。全部连接、进程运行中、配置待应用和连接异常四项可直接筛选连接清单，状态可重叠，筛选不改变资源页选择与批量范围。下方用连接清单呈现地址、进程、服务端确认、版本、隧道数、运行时长和错误，旁列最近事件与隧道摘要。进程状态与服务端登录确认分开表达，信息来自当前快照，不生成流量或带宽指标。“资源”页通过次级导航切换连接和隧道；搜索、筛选、选择和批量动作紧邻登记表。版本和日志使用相同的稳定数据登记语言与局部水平滚动。
 
 宽视口使用多列总览；980px 以下总览转为纵向区块并在摘要区域并排显示事件与隧道摘要，680px 以下改为单列连接行和紧凑导航。窄屏登记表保留稳定列关系，由表格容器承担横向滚动。对话框宽度随视口收缩、内容在自身内部滚动，标题区保持可见。表单通常两列，在 560px 以下折叠为单列；日志消息在窄屏独占下一行。配置交换的字段、说明、预览与操作共享统一的水平边界，不因 fieldset 包裹改变内距。设置正文、迁移预览与列表项保持独立段落间距，长技术值允许断行。
 
@@ -427,7 +431,7 @@ Sidecar 的 tonal ramps 是由当前颜色衍生的预览色阶；它们不是�
 
 ### Navigation
 
-主导航使用文字与选中底色，当前页设置 `aria-current`；切换页面后焦点移到新页面标题。资源页提供连接/隧道次级导航，设置通过具备可访问名称的顶部图标按钮进入。窄窗口主导航可横向滚动；诊断入口显示异常数量，顶部运行摘要播报服务端确认与异常上下文。
+主导航使用图标、文字与选中底色，当前页设置 `aria-current`；切换页面后焦点移到新页面标题。资源页提供连接/隧道次级导航，设置通过具备可访问名称的顶部图标按钮进入。窄窗口主导航可横向滚动；诊断入口显示异常数量，非总览页的顶部运行摘要播报服务端确认与异常上下文。
 
 ### Chips and status
 
@@ -467,3 +471,14 @@ Sidecar 的 tonal ramps 是由当前颜色衍生的预览色阶；它们不是�
 - 不要仅凭颜色区分成功、待应用、异常、启用意图与实际运行状态。
 - 不要把本机 QA 截图当成设计资产，也不要声称 CSS 中声明的字体已经下载或打包。
 - 原型和浏览器演示的网络、下载进度与桌面选项保持明确的模拟标记；桌面模式只展示后端确认的结果。
+
+## 逐科设计系统 2.0.0 资源记录
+
+下表记录共享项目的相对路径与原文件 SHA-256。文本为 UTF-8，按原始字节计算，不转换换行。刷新快照时同步核对来源与下表，映射及生成文件按对应主题角色复核。
+
+| 共享来源 | 项目接入 | 来源 SHA-256 |
+| --- | --- | --- |
+| `theme/shadcn-tokens.json` | frontend/src/theme/tokens.css 角色映射 | `a68f3d83f02b4adb1cfcacdaf4d9b0573483f98bdde2315986d3bfa92cdb4f23` |
+| `tokens/tokens.json` | frontend/src/theme/tokens.css 状态映射 | `7a7def0e25097bf91692ca3c0044b8cc34fef951d405e282bd5eb34daf45e2a8` |
+| `原色.png` | frontend/public/whzhuke.png | `58198d5cd74ea5fce6d3ceeb0e08cd85011b23a4f12c399760c7d583f17278cd` |
+| `白色.png` | frontend/public/whzhuke-white.png | `6b5c6895a48a8a6d398d1fbb19bd5d9ec1fb444cb267769ab97fc7721090340f` |

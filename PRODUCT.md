@@ -6,7 +6,7 @@
 
 desktop（Tauri 2 WebView）
 
-桌面应用中的 WebView 界面，宿主为 Tauri 2。正式实现位于 apps/desktop，初版面向 Windows x64；桌面模式连接真实 Rust 后端，浏览器模式明确标记为演示。
+桌面应用中的 WebView 界面，宿主为 Tauri 2。正式实现位于 frontend，初版面向 Windows x64；桌面模式连接真实 Rust 后端，浏览器模式明确标记为演示。
 
 ## Stack
 
@@ -30,11 +30,11 @@ desktop（Tauri 2 WebView）
 - TCP、UDP、HTTP、HTTPS、STCP、SUDP、XTCP、TCPMUX，以及相应 provider、visitor 配置。
 - frpc 版本下载、导入、校验、选择与删除；连接配置支持 TOML 导入导出、含关联隧道的 JSON 文件导入导出、分享与重置。JSON 默认省略凭据，导入会新增停止状态的连接及其全部隧道。
 - 日志、运行状态、自启动、静默启动、自动连接、托盘、单实例与中英双语。
-- `prototypes/frpc-ui` 保留用于设计追溯；生产实现只位于 `apps/desktop`。
+- `prototypes/frpc-ui` 保留用于设计追溯；生产界面位于 `frontend`，桌面端位于 `crates/desktop`。
 - 桌面启动和注册状态来自真实 frpc 日志；浏览器中的连接状态和下载进度是模拟反馈，不展示虚构流量、带宽或延迟。
 - 配置字段按 32 个固定官方 stable 标签（0.52.0–0.71.0）审核；同 minor 补丁继承能力清单，并由所选二进制执行 verify。默认值按完整补丁版本和上下文单独核验；未审核的 minor/major 不推定兼容。高级字段、八种协议与九种 provider 插件已贯通配置交换和旧数据迁移，未知字段明确拒绝。
 - 官方默认值直接显示在输入/选择控件中，按精确补丁与当前配置联动；未修改的高级值保持省略。已有覆盖保留并可恢复默认，环境/必填值不编造。版本清单同时提供默认值和来源。
-- 桌面使用顶部横向导航进入运行总览、资源、事件日志和版本；设置从工具区打开。资源页在连接与隧道登记表之间切换。运行总览呈现连接运行概况、连接操作清单、最近事件和隧道摘要；进程状态与服务端确认状态分开表达，顶部计数只使用 Rust 快照中的服务端确认连接。主题 token 与正式 `canvasAtmosphere` 适配保存在 `apps/desktop/src/index.css`。
+- 桌面使用顶部横向导航进入运行总览、资源、事件日志和版本；设置从工具区打开。资源页在连接与隧道登记表之间切换。运行总览呈现连接运行概况、连接操作清单、最近事件和隧道摘要；进程状态与服务端确认状态分开表达，顶部计数只使用 Rust 快照中的服务端确认连接。主题 token 与正式 `canvasAtmosphere` 适配保存在 `frontend/src/theme/tokens.css`。
 - 桌面进程状态由 Rust 监督；服务端登录和隧道注册状态依据真实 frpc 日志回执。浏览器模式使用演示数据，不展示虚构流量、带宽或延迟。
 - 旧 NeDB 迁移只读预览并检查源指纹，确认后新增停止状态的连接，不覆盖现有配置。
 - macOS/Linux 打包、旧 INI、系统服务、应用自动更新、exec TokenSource、外部 includes/Store/VirtualNet 尚未实现。HTTPS 插件实际 TLS 和全协议流量联调仍待扩展。

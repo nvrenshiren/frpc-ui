@@ -1,10 +1,10 @@
 # frpc-ui
 
-[English](README.en.md)
+[English](README.en.md) · [桌面目录、开发命令与编译配置](docs/development/desktop.md)
 
 使用 **Tauri 2 + Rust + React** 的多连接 frpc 桌面管理工作台。界面遵循逐科 / whzhuke 设计系统及其 COHESION 内部主题配置，面向高密度隧道检索与批量维护；技术栈采用 scoopUI 项目验证过的 React 生态。
 
-真实桌面实现位于 `apps/desktop`；`prototypes/frpc-ui` 仅作历史设计原型。应用管理官方 frpc 二进制，不重写 frp 协议。Windows x64 发布、验证范围与未覆盖的验收见[验证记录](docs/development/verification.md)。
+真实桌面实现位于 `frontend` 和 `crates/desktop`；`prototypes/frpc-ui` 仅作历史设计原型。应用管理官方 frpc 二进制，不重写 frp 协议。Windows x64 发布、验证范围与未覆盖的验收见[验证记录](docs/development/verification.md)。
 
 ## 运行桌面应用
 
@@ -13,8 +13,7 @@ Windows x64 下载见 [GitHub Releases](https://github.com/nvrenshiren/frpc-ui/r
 开发环境使用 Node.js 24、npm、Rust MSVC 工具链（MSRV 1.90）、Microsoft C++ Build Tools 与 WebView2。系统依赖安装方法见 [Tauri 官方说明](https://v2.tauri.app/start/prerequisites/#windows)。
 
 ```powershell
-cd apps/desktop
-npm ci
+npm run frontend:install
 npm run desktop:dev
 ```
 
@@ -27,7 +26,7 @@ npm run test:desktop:smoke
 
 该命令编译前端与 Rust，仅生成 exe，不生成安装包。默认输出到仓库的 `target/release/frpc-ui-desktop.exe`。`npm run desktop:build` 按配置生成 Windows NSIS 安装包；CI 增加临时目录首次安装与安装后启动检查，升级和签名仍需单独验收。
 
-只检查前端时执行 `npm run build`；构建包含严格 TypeScript 检查。`npm run dev` 在 `http://127.0.0.1:5188/` 打开的是**浏览器演示模式**，进程、网络及系统动作使用模拟数据，不等同于桌面运行。
+只检查前端时执行 `npm run build`；构建包含严格 TypeScript 检查。`npm run dev` 在 `http://127.0.0.1:5191/` 打开的是**浏览器演示模式**，进程、网络及系统动作使用模拟数据，不等同于桌面运行。
 
 ## 首次使用
 
@@ -73,7 +72,7 @@ TOML 导入和旧客户端迁移都新增停止的连接，不覆盖现有连接
 ## 测试与文档
 
 ```powershell
-# apps/desktop
+# repository root
 npm test
 npm run build
 

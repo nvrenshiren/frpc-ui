@@ -4,4 +4,4 @@
 
 原型当时通过了严格 TypeScript 检查、Vite 构建，以及连接筛选、批量操作、部分失败重试、条件表单、TOML 往返、分享脱敏、版本占用保护、日志筛选、主题和中英文切换等模拟交互。测试数据保存在内存或模拟 store；不涉及 Rust、真实 frpc/frps、系统托盘、版本下载或安装包。
 
-旧原型的组件、色彩和布局不是当前产品的视觉规范。当前规范以 [DESIGN.md](../DESIGN.md) 和 `apps/desktop/src/index.css` 为准。
+旧原型的组件、色彩和布局不是当前产品的视觉规范。当前规范以 [DESIGN.md](../DESIGN.md) 和 `frontend/src/index.css` 为准。

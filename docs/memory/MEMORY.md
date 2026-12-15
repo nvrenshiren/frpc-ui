@@ -1,5 +1,7 @@
 # 项目记忆
 
+[桌面目录、开发命令与编译配置](../development/desktop.md)
+
 ## 权威入口
 
 - 项目约定和验证门禁：[AGENTS.md](../../AGENTS.md)、[CONTRIBUTING.md](../../CONTRIBUTING.md)。
@@ -10,7 +12,7 @@
 
 ## 稳定决策
 
-- 正式桌面应用位于 `apps/desktop`，领域逻辑位于 `crates/frpc-core` 与 `crates/frpc-versions`。`prototypes/frpc-ui` 是冻结的历史设计原型，不承载生产逻辑。
+- 正式桌面应用位于 `frontend`，领域逻辑位于 `crates/frpc-core` 与 `crates/frpc-versions`。`prototypes/frpc-ui` 是冻结的历史设计原型，不承载生产逻辑。
 - 桌面应用首次启动为空；浏览器模式使用模拟数据。只有 Rust 返回的快照代表桌面运行状态。
 - 由官方 frpc 执行实际穿透。进程存活、服务器登录和隧道注册是不同状态；配置修改只标记待应用，重启应用会中断现有会话。
 - 高级配置使用白名单和版本门槛；未知或不适用字段明确拒绝。降级时保留不兼容值，只有用户显式清除才移除。官方默认值按完整版本和上下文展示，未修改值不写入配置。

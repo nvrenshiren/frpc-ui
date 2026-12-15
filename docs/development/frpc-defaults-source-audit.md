@@ -1,8 +1,8 @@
 # frpc 官方默认值源码审计
 
-审核日期：2026-10-09。范围为 [reviewedFrpcReleases.ts](../../apps/desktop/src/reviewedFrpcReleases.ts) 中的 32 个官方 stable 标签：0.52.0、0.52.1、0.52.2、0.52.3、0.53.0、0.53.2、0.54.0、0.55.0、0.55.1、0.56.0、0.57.0、0.58.0、0.58.1、0.59.0、0.60.0、0.61.0、0.61.1、0.61.2、0.62.0、0.62.1、0.63.0、0.64.0、0.65.0、0.66.0、0.67.0、0.68.0、0.68.1、0.69.0、0.69.1、0.70.0、0.70.1、0.71.0。
+审核日期：2026-10-09。范围为 [reviewedFrpcReleases.ts](../../frontend/src/lib/reviewedFrpcReleases.ts) 中的 32 个官方 stable 标签：0.52.0、0.52.1、0.52.2、0.52.3、0.53.0、0.53.2、0.54.0、0.55.0、0.55.1、0.56.0、0.57.0、0.58.0、0.58.1、0.59.0、0.60.0、0.61.0、0.61.1、0.61.2、0.62.0、0.62.1、0.63.0、0.64.0、0.65.0、0.66.0、0.67.0、0.68.0、0.68.1、0.69.0、0.69.1、0.70.0、0.70.1、0.71.0。
 
-逐标签对比 `pkg/config/v1/{client,common,proxy,visitor,plugin/proxy_plugin}.go` 中的结构、零值、`Complete()`，再核对健康检查、TLS、连接器、OIDC 与私有访问权限的运行时回退。`plugin.go` 后来更名为 `proxy_plugin.go`；0.52.x 的连接器代码在 `client/service.go`，0.53 起在 `client/connector.go`。表中“全部版本”指字段存在的已审核版本；新增字段仍需先经过 [配置能力清单](../../apps/desktop/src/configCapabilities.ts) 的版本和协议/角色/插件/认证限制。
+逐标签对比 `pkg/config/v1/{client,common,proxy,visitor,plugin/proxy_plugin}.go` 中的结构、零值、`Complete()`，再核对健康检查、TLS、连接器、OIDC 与私有访问权限的运行时回退。`plugin.go` 后来更名为 `proxy_plugin.go`；0.52.x 的连接器代码在 `client/service.go`，0.53 起在 `client/connector.go`。表中“全部版本”指字段存在的已审核版本；新增字段仍需先经过 [配置能力清单](../../frontend/src/lib/configCapabilities.ts) 的版本和协议/角色/插件/认证限制。
 
 上游 v0.72.0 于 2026-11-04 发布，但不在这 32 个固定标签内，也未审核其默认值；截至 2026-11-16，该版本不属于应用支持范围，见[版本源码审核](frpc-version-source-audit.md)。
 
@@ -67,7 +67,7 @@
 
 ## API 与验证
 
-[configDefaults.ts](../../apps/desktop/src/configDefaults.ts) 提供纯函数 `getConfigDefault(version, key, scope, context)`；返回 `hasDefault/value/kind/reasonZh/reasonEn/officialValue/audited/sourceVersion`。`kind` 区分固定、上下文、环境、应用接管和无可用默认。`formatConfigDefault` 为 UI/文档提供同一简短值表示。数组/字典返回独立副本，调用方改动不会污染后续查找。
+[configDefaults.ts](../../frontend/src/lib/configDefaults.ts) 提供纯函数 `getConfigDefault(version, key, scope, context)`；返回 `hasDefault/value/kind/reasonZh/reasonEn/officialValue/audited/sourceVersion`。`kind` 区分固定、上下文、环境、应用接管和无可用默认。`formatConfigDefault` 为 UI/文档提供同一简短值表示。数组/字典返回独立副本，调用方改动不会污染后续查找。
 
 默认展示与运行配置省略分开：未指定的 advanced 字段仍不写 JSON/TOML；恢复默认删除 override；版本/上下文切换只改变展示回退。显式 0、false 和其它合法值保留为用户输入。`Complete()` 对特定零值的替换语义由所选官方二进制执行，不因展示而改变。
 

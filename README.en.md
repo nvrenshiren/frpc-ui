@@ -1,10 +1,10 @@
 # frpc-ui
 
-[简体中文](README.md)
+[简体中文](README.md) · [Desktop layout and build commands](docs/development/desktop.md)
 
 A multi-connection frpc desktop workspace built with **Tauri 2, Rust and React**. Its visual system follows the 逐科 / whzhuke design system and its internal COHESION theme configuration; it uses the React stack validated by scoopUI and focuses on dense tunnel lists and batch maintenance.
 
-The real desktop implementation lives in `apps/desktop`; `prototypes/frpc-ui` is retained only as a historical design prototype. The app manages official frpc binaries rather than implementing the frp protocol. Windows x64 builds, verified scope and remaining checks are documented in the [verification record](docs/development/verification.md).
+The real desktop implementation lives in `frontend` and `crates/desktop`; `prototypes/frpc-ui` is retained only as a historical design prototype. The app manages official frpc binaries rather than implementing the frp protocol. Windows x64 builds, verified scope and remaining checks are documented in the [verification record](docs/development/verification.md).
 
 ## Run the desktop app
 
@@ -13,8 +13,7 @@ Download Windows x64 builds from [GitHub Releases](https://github.com/nvrenshire
 Development uses Node.js 24, npm, the Rust MSVC toolchain (MSRV 1.90), Microsoft C++ Build Tools and WebView2. See the [official Tauri prerequisites](https://v2.tauri.app/start/prerequisites/#windows).
 
 ```powershell
-cd apps/desktop
-npm ci
+npm run frontend:install
 npm run desktop:dev
 ```
 
@@ -27,7 +26,7 @@ npm run test:desktop:smoke
 
 The default output is `target/release/frpc-ui-desktop.exe` at the repository root. `npm run desktop:build` builds the configured Windows NSIS installer. CI also installs into a temporary directory and checks the installed executable; upgrade and signing checks remain separate.
 
-`npm run build` checks strict TypeScript and builds the frontend. `npm run dev` serves **browser demo mode** at `http://127.0.0.1:5188/`: process, network and system actions are simulated. This is not the desktop runtime.
+`npm run build` checks strict TypeScript and builds the frontend. `npm run dev` serves **browser demo mode** at `http://127.0.0.1:5191/`: process, network and system actions are simulated. This is not the desktop runtime.
 
 ## First use
 
@@ -73,7 +72,7 @@ Official 0.71.0 basic/advanced configuration checks and real TCP/file-token life
 ## Tests and documentation
 
 ```powershell
-# apps/desktop
+# repository root
 npm test
 npm run build
 

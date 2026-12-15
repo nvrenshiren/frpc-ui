@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/frpc-core", "crates/frpc-versions", "apps/desktop/src-tauri"]
+members = ["crates/frpc-core", "crates/frpc-versions", "crates/desktop"]
 resolver = "2"
 
 [workspace.package]
@@ -7,8 +7,17 @@ edition = "2021"
 version = "0.1.0"
 rust-version = "1.90"
 
+# Keep application symbols for debugging without incremental object caches.
+[profile.dev]
+debug = 2
+incremental = false
+
+[profile.dev.package."*"]
+debug = 0
+
+# Tests inherit the dev profile and reuse the same dependency artifacts.
 [profile.release]
-lto = true
+opt-level = "s"
+lto = "thin"
 codegen-units = 1
 strip = true
-opt-level = "s"

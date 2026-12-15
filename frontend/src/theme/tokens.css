@@ -1,0 +1,117 @@
+/* COHESION shadcn / New York / Neutral tokens, adapted from design 2.0.0. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101B20;
+  --foreground: #EDF5F7;
+  --card: #19282E;
+  --popover: #19282E;
+  --primary: #4fbc95;
+  --primary-hover: #78d1af;
+  --primary-active: #419577;
+  --primary-foreground: #101B20;
+  --secondary: #283B43;
+  --muted: #19282E;
+  --muted-foreground: #A8BAC3;
+  --border: #283B43;
+  --border-strong: #40545D;
+  --ring: #4fbc95;
+  --accent: #103A32;
+  --accent-foreground: #4fbc95;
+  --sidebar: #091114;
+  --info: #4e8de4;
+  --warning: #d89614;
+  --destructive: #e26465;
+  --action-primary: #4fbc95;
+  --action-primary-hover: #78d1af;
+  --success-text: #49aa19;
+  --danger-text: #e26465;
+  --action-danger: #d44143;
+  --action-danger-hover: #bb5856;
+  --action-danger-active: #ad393a;
+  --destructive-foreground: #fff;
+  --success-soft: #162312;
+  --warning-soft: #2b2111;
+  --danger-soft: #2c1618;
+  /* Shared dark swatches for the server confirmation gauge in both modes. */
+  --instrument: #101B20;
+  --instrument-foreground: #EDF5F7;
+  --instrument-muted: #A8BAC3;
+  --instrument-line: #40545D;
+  --signal: #4fbc95;
+  --radius: 0.625rem;
+  --radius-control: calc(var(--radius) - 2px);
+  --radius-card: calc(var(--radius) + 4px);
+  --radius-tag: 4px;
+  --radius-notice: 6px;
+  --shadow-lg: 0 24px 64px rgb(0 0 0 / 0.38);
+  --scrollbar-thumb: #626262;
+  --scrollbar-thumb-hover: #7b7b7b;
+  --scrollbar-thumb-active: #999;
+  --scrollbar-track: rgb(255 255 255 / 0.045);
+  --select-shadow: 0 12px 32px rgb(0 0 0 / 0.32);
+  --surface-terminal: color-mix(in srgb, var(--background) 72%, var(--card));
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-body: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --font-mono: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+}
+:root.light,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #FFFFFF;
+  --foreground: #13232B;
+  --card: #FFFFFF;
+  --popover: #FFFFFF;
+  --primary: #007957;
+  --primary-hover: #158561;
+  --primary-active: #00523d;
+  --primary-foreground: #fff;
+  --secondary: #F6F8FA;
+  --muted: #F6F8FA;
+  --muted-foreground: #546570;
+  --border: #E2E8EC;
+  --border-strong: #CDD6DC;
+  --ring: #007957;
+  --accent: #E2F6EE;
+  --accent-foreground: #007957;
+  --sidebar: #F6F8FA;
+  --info: #1369e2;
+  --warning: #98690c;
+  --destructive: #ca3d3f;
+  --action-primary: #007957;
+  --action-primary-hover: #158561;
+  --success-text: #378211;
+  --danger-text: #ca3d3f;
+  --action-danger: #d54042;
+  --action-danger-hover: #bb5856;
+  --action-danger-active: #d9363e;
+  --destructive-foreground: #fff;
+  --success-soft: #f6ffed;
+  --warning-soft: #fffbe6;
+  --danger-soft: #fff2f0;
+  --shadow-lg: 0 24px 64px rgb(15 23 42 / 0.16);
+  --scrollbar-thumb: #b4b4b4;
+  --scrollbar-thumb-hover: #8f8f8f;
+  --scrollbar-thumb-active: #6f6f6f;
+  --scrollbar-track: rgb(15 23 42 / 0.045);
+  --select-shadow: 0 12px 32px rgb(15 23 42 / 0.14);
+  --surface-terminal: color-mix(in srgb, var(--background) 94%, var(--secondary));
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+  --radius-md: var(--radius);
+  --radius-sm: calc(var(--radius) - 4px);
+}

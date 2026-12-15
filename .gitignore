@@ -7,7 +7,7 @@ target/
 .impeccable/build/
 .impeccable/config.local.json
 *.log
-apps/desktop/src-tauri/gen/
+crates/desktop/gen/
 artifacts/
 .env
 .env.*

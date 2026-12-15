@@ -12,7 +12,7 @@
 
 ## 发布版启动检查
 
-在 `apps/desktop` 完成构建后执行：
+在仓库根目录完成构建后执行：
 
 ```powershell
 npm run desktop:build:exe

@@ -21,4 +21,4 @@
 
 ## 评估时确定的结构
 
-当时确定由 `apps/desktop` 组合 Tauri 与 React；`crates/frpc-core` 管理配置、校验、存储及进程；`crates/frpc-versions` 管理官方版本、导入和旧 NeDB 转换。持久化采用带 schema 版本的原子 JSON。当前模块与平台状态以[架构说明](development/architecture.md)和[验证记录](development/verification.md)为准。
+当时确定由 `frontend` 组合 Tauri 与 React；`crates/frpc-core` 管理配置、校验、存储及进程；`crates/frpc-versions` 管理官方版本、导入和旧 NeDB 转换。持久化采用带 schema 版本的原子 JSON。当前模块与平台状态以[架构说明](development/architecture.md)和[验证记录](development/verification.md)为准。

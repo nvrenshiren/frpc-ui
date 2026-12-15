@@ -1,6 +1,6 @@
 # frpc 逐版本配置清单
 
-配置能力和默认值审核日期见下方固定标签及审计文档。由 `apps/desktop/src/configCapabilities.ts` 和 `configDefaults.ts` 的共享规则生成；连接/隧道编辑器、版本库清单与前端交换校验共用能力表，Rust 按相同门槛校验。
+配置能力和默认值审核日期见下方固定标签及审计文档。由 `frontend/src/lib/configCapabilities.ts` 和 `configDefaults.ts` 的共享规则生成；连接/隧道编辑器、版本库清单与前端交换校验共用能力表，Rust 按相同门槛校验。
 
 清单针对本应用已实现的 frpc 参数，不把官方存在但本应用尚未开放的能力标为可编辑。支持 0.52–0.71 的现代 TOML 配置；主 minor 按官方固定 tag 审核，同 minor 的补丁版本继承字段清单，未列出的合法补丁也按此规则处理并须由实际二进制执行 `frpc verify`。不声称每一个历史二进制均已完成真实穿透联调。未审核的 minor/major 或无法识别的版本不会推定兼容。
 
@@ -5643,6 +5643,6 @@
 
 ## 维护与验证
 
-更新能力表、官方发布列表与 Rust 门槛后，在 `apps/desktop` 用 Node 24 执行 `node scripts/generate-frpc-config-docs.mjs` 重新生成本文件。新增版本先核验固定标签的 Client/Proxy/Visitor/Common/Plugin/ValueSource 定义和默认行为，再执行所选官方二进制校验。
+更新能力表、官方发布列表与 Rust 门槛后，在 `frontend` 用 Node 24 执行 `node scripts/generate-frpc-config-docs.mjs` 重新生成本文件。新增版本先核验固定标签的 Client/Proxy/Visitor/Common/Plugin/ValueSource 定义和默认行为，再执行所选官方二进制校验。
 
 源码基线：[v0.52.0](https://github.com/fatedier/frp/tree/v0.52.0/pkg/config/v1)、[v0.71.0](https://github.com/fatedier/frp/tree/v0.71.0/pkg/config/v1)。验证结果与未完成的真实协议联调边界见 [验证记录](development/verification.md)。

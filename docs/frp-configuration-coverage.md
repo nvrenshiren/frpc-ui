@@ -95,4 +95,4 @@ TOML 仅包含启用项，范围展开为标准独立代理，无法无损恢复
 
 旧 NeDB 迁移只读预览，保留支持的高级参数、完整域名、HTTP 路由、XTCP 回退/原等待时长、负 visitor 端口和远端 0。不兼容/未知/非默认不适用配置阻止导入；确认重新检查指纹并通过领域校验。不会启用旧自动连接或系统启动设置，不覆盖源数据。
 
-代码入口：[Rust 配置与校验](../crates/frpc-core/src/config.rs)、[Rust 高级模型校验](../crates/frpc-core/src/advanced.rs)、[前端能力表](../apps/desktop/src/configCapabilities.ts)、[配置交换](../apps/desktop/src/config.ts)、[高级表单](../apps/desktop/src/components/AdvancedFields.tsx)、[旧数据迁移](../crates/frpc-versions/src/migration.rs)。默认测试、固定官方二进制 verify、TCP/文件 Token 实际闭环、浏览器和最终 EXE smoke 结果见 [验证记录](development/verification.md)。
+代码入口：[Rust 配置与校验](../crates/frpc-core/src/config.rs)、[Rust 高级模型校验](../crates/frpc-core/src/advanced.rs)、[前端能力表](../frontend/src/lib/configCapabilities.ts)、[配置交换](../frontend/src/lib/config.ts)、[高级表单](../frontend/src/components/AdvancedFields.tsx)、[旧数据迁移](../crates/frpc-versions/src/migration.rs)。默认测试、固定官方二进制 verify、TCP/文件 Token 实际闭环、浏览器和最终 EXE smoke 结果见 [验证记录](development/verification.md)。

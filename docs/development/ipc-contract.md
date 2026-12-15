@@ -1,6 +1,6 @@
 # Desktop IPC contract
 
-生产前端位于 `apps/desktop`，原型保留在 `prototypes/frpc-ui`。Windows 优先，使用 Tauri 2 与官方 frpc。本地配置采用带 schema 版本的 JSON 与原子保存；核心领域独立于 Tauri。本文记录当前生产命令及其 DTO 边界。
+生产前端位于 `frontend`，原型保留在 `prototypes/frpc-ui`。Windows 优先，使用 Tauri 2 与官方 frpc。本地配置采用带 schema 版本的 JSON 与原子保存；核心领域独立于 Tauri。本文记录当前生产命令及其 DTO 边界。
 
 DTO 沿用原型 model.ts 的 camelCase 字段。`DesktopSnapshot` 为 `{profiles, tunnels, logs, settings, versions, dataDir}`。`versions` 沿用原型 Version，可增加来源与校验信息；其路径只由后端管理。空安装首次启动不写演示配置。
 

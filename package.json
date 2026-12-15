@@ -1,0 +1,21 @@
+{
+  "name": "frpc-ui-desktop-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "frontend:install": "npm --prefix frontend ci",
+    "dev": "npm --prefix frontend run dev",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "desktop:check": "npm run build && cargo check --locked --package frpc-ui-desktop",
+    "desktop:dev": "npm run tauri -- dev -- --locked",
+    "desktop:debug": "npm run tauri -- build --debug --no-bundle -- --locked",
+    "desktop:build:exe": "npm run tauri -- build --no-bundle -- --locked",
+    "desktop:build": "npm run tauri -- build -- --locked",
+    "desktop:paths": "node -p \"JSON.parse(require('node:child_process').execFileSync('cargo',['metadata','--locked','--no-deps','--format-version','1'])).target_directory\"",
+    "tauri": "npm --prefix frontend run tauri --",
+    "test": "npm --prefix frontend test",
+    "test:desktop:smoke": "npm --prefix frontend run test:desktop:smoke --"
+  }
+}

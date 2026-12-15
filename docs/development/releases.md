@@ -28,17 +28,15 @@ Windows x64 生成 NSIS 安装包及直接运行的 EXE，检查/安装 Microsof
 
 ## 正式版本
 
-基础版本保存在 `apps/desktop/package.json`，Tauri 读取该字段；`apps/desktop/package-lock.json` 的顶层与根 package 版本，以及根 `Cargo.toml` 的 `workspace.package.version` 必须一致。Rust 本地 crates 的锁定版本随 Cargo 清单同步。预发布仅用 Tauri `--config` 覆盖实际应用版本，保持 Git 源码与依赖锁文件不变。
+基础版本保存在 `frontend/package.json`，Tauri 读取该字段；`frontend/package-lock.json` 的顶层与根 package 版本，以及根 `Cargo.toml` 的 `workspace.package.version` 必须一致。Rust 本地 crates 的锁定版本随 Cargo 清单同步。预发布仅用 Tauri `--config` 覆盖实际应用版本，保持 Git 源码与依赖锁文件不变。
 
 发布下一正式版时，修改上述基础版本，更新锁文件，提交并推送。下面以 `0.1.1` 为例：
 
 ```powershell
-cd apps/desktop
-npm version 0.1.1 --no-git-tag-version
-cd ../..
+npm --prefix frontend version 0.1.1 --no-git-tag-version
 # 将 Cargo.toml 中 workspace.package.version 同步为 0.1.1
 cargo +stable check --locked --workspace
-git add apps/desktop/package.json apps/desktop/package-lock.json Cargo.toml Cargo.lock
+git add frontend/package.json frontend/package-lock.json Cargo.toml Cargo.lock
 git commit -m "发布 0.1.1"
 git push origin main
 git tag v0.1.1

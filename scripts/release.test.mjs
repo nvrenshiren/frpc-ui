@@ -22,11 +22,11 @@ async function fixture(t, changes = {}) {
     await fs.rm(root, { recursive: true, force: true });
   });
   const current = { ...versions, ...changes };
-  await fs.mkdir(path.join(root, 'apps/desktop'), { recursive: true });
+  await fs.mkdir(path.join(root, 'frontend'), { recursive: true });
   await fs.mkdir(path.join(root, 'scripts'));
   await fs.copyFile(sourceScript, path.join(root, 'scripts/release.mjs'));
-  await fs.writeFile(path.join(root, 'apps/desktop/package.json'), JSON.stringify({ name: 'frpc-ui-desktop', version: current.packageVersion }));
-  await fs.writeFile(path.join(root, 'apps/desktop/package-lock.json'), JSON.stringify({ version: current.lockVersion, packages: { '': { version: current.lockPackageVersion } } }));
+  await fs.writeFile(path.join(root, 'frontend/package.json'), JSON.stringify({ name: 'frpc-ui-desktop', version: current.packageVersion }));
+  await fs.writeFile(path.join(root, 'frontend/package-lock.json'), JSON.stringify({ version: current.lockVersion, packages: { '': { version: current.lockPackageVersion } } }));
   await fs.writeFile(path.join(root, 'Cargo.toml'), `[workspace]\nmembers = []\n[workspace.package]\nedition = "2021"\nversion = "${current.cargoVersion}"\n[profile.release]\nstrip = true\n`);
   return root;
 }
@@ -135,7 +135,7 @@ test('repository reading catches a drifted npm lock root', async (t) => {
 
 test('prepare writes a CI-only version override and keeps tracked versions unchanged', async (t) => {
   const root = await fixture(t);
-  const manifestPaths = ['apps/desktop/package.json', 'apps/desktop/package-lock.json', 'Cargo.toml'];
+  const manifestPaths = ['frontend/package.json', 'frontend/package-lock.json', 'Cargo.toml'];
   const before = await Promise.all(manifestPaths.map((item) => fs.readFile(path.join(root, item), 'utf8')));
   const plan = createReleasePlan(input, versions);
   await assert.rejects(prepareRelease(root, plan), /only available in CI/);
