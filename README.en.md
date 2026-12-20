@@ -10,6 +10,10 @@ The app uses Tauri 2, Rust and React. The repository, configuration format and e
 
 The real desktop implementation lives in `frontend` and `crates/desktop`; `prototypes/frpc-ui` is retained only as a historical design prototype. The app manages official frpc binaries rather than implementing the frp protocol. Windows x64 builds, verified scope and remaining checks are documented in the [verification record](docs/development/verification.md).
 
+![Connection status, frpc versions, tunnel counts and pending changes in the resource centre](docs/screenshots/yingqiao.png)
+
+*Development preview with sample data. Released builds may use an earlier name or layout.*
+
 ## Run the desktop app
 
 Download Windows x64 builds from [GitHub Releases](https://github.com/nvrenshiren/frpc-ui/releases): executable, NSIS installer and SHA-256 checksums. The default branch release workflow produces prereleases. `vX.Y.Z` tags publish stable versions. Publication waits for tests and actual packaged startup checks. See [release documentation](docs/development/releases.md) and [Actions](https://github.com/nvrenshiren/frpc-ui/actions/workflows/ci.yml). Builds are currently unsigned; in-app updates are not implemented.

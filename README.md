@@ -10,6 +10,10 @@
 
 真实桌面实现位于 `frontend` 和 `crates/desktop`；`prototypes/frpc-ui` 仅作历史设计原型。应用管理官方 frpc 二进制，不重写 frp 协议。Windows x64 发布、验证范围与未覆盖的验收见[验证记录](docs/development/verification.md)。
 
+![映桥资源中心，查看连接状态、frpc 版本、隧道数量和待应用的配置](docs/screenshots/yingqiao.png)
+
+*开发版界面，使用演示数据。已发布版本的名称与界面可能有所不同。*
+
 ## 运行桌面应用
 
 Windows x64 下载见 [GitHub Releases](https://github.com/nvrenshiren/frpc-ui/releases)：提供直接运行的 EXE、NSIS 安装包和 SHA-256 校验清单。默认分支的发布流程生成预发行版。`vX.Y.Z` 标签发布正式版。全部测试及真实启动检查通过后才发布，详见[自动发布说明](docs/development/releases.md)和 [Actions](https://github.com/nvrenshiren/frpc-ui/actions/workflows/ci.yml)。当前产物未签名，应用内自动更新尚未实现。
