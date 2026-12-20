@@ -1,5 +1,5 @@
 ---
-name: frpc-ui
+name: 映桥
 description: "逐科高密度网络控制台"
 colors:
   primary-dark: "#4fbc95"
@@ -317,7 +317,7 @@ components:
     textColor: "{colors.foreground-light}"
 ---
 
-# Design System: frpc-ui
+# 映桥设计系统
 
 ## Overview
 
@@ -325,13 +325,13 @@ components:
 
 将 frpc 管理体验重新组织成精密、可信且易扫描的网络控制台。路线取自 `ui-ux-pro-max` 针对 network admin console 的 Real-Time / Operations Landing、Glassmorphism 和高密度规则，并按桌面运维任务裁剪：保留数据快照与操作工作区，不使用营销式叙事、滚动动画、虚构图表或非官方奢华配色。采用 `D:\Work\dawi\design` 的逐科 / whzhuke 设计系统 2.0.0（COHESION 为主题配置的内部标识）、shadcn/ui New York / Neutral 基础和 Radix 交互，variance 7、motion 3、density 8。
 
-系统的气质是科技、克制和可靠。页面只使用逐科设计系统派生的中性色表面、品牌绿色和语义状态色；状态始终带文字，不以颜色单独表达。工作区使用逐科冷色底与轻玻璃导航，品牌识别集中在逐科 W 和连接状态上；Card、表格和表单保持清晰不透明的阅读表面。地址、版本、计数与日志使用系统等宽字体。
+系统的气质是科技、克制和可靠。页面只使用逐科设计系统派生的中性色表面、品牌绿色和语义状态色；状态始终带文字，不以颜色单独表达。工作区使用逐科冷色底与轻玻璃导航，顶栏展示映桥图标、产品名和逐科署名。Card、表格和表单保持清晰不透明的阅读表面。地址、版本、计数与日志使用系统等宽字体。
 
-当前主题由内部 COHESION 配置生成的 `theme/shadcn-tokens.json` 派生；适配与共享组件状态集中于 `frontend/src/theme/tokens.css`、`frontend/src/index.css`、`frontend/src/components/ui/index.ts` 与 `frontend/src/components/ui/select.tsx`。应用显示官方 W 图形及产品名，遵循逐科 / whzhuke 命名，不把 COHESION 当作公司名称或用户可见品牌。桌面采用横向主导航；“资源”内聚连接与隧道，“诊断”和“版本”独立进入，设置由顶部工具入口打开。原型保留用于设计追溯。真实桌面状态来自 Rust 快照，浏览器演示不能作为进程运行验证。
+当前主题由内部 COHESION 配置生成的 `theme/shadcn-tokens.json` 派生；适配与共享组件状态集中于 `frontend/src/theme/tokens.css`、`frontend/src/index.css`、`frontend/src/components/ui/index.ts` 与 `frontend/src/components/ui/select.tsx`。品牌署名使用逐科 / whzhuke，COHESION 仅作内部标识。桌面采用横向主导航；“资源”内聚连接与隧道，“诊断”和“版本”独立进入，设置由顶部工具入口打开。原型保留用于设计追溯。真实桌面状态来自 Rust 快照，浏览器演示不能作为进程运行验证。
 
 后续 UI 设计与修改应配合 `ui-ux-pro-max`：按具体产品场景、React 技术栈及响应式／无障碍问题检索，并先判断结果是否适用于本桌面运维工具。该技能提供辅助审视，不作为第二套品牌或 token 来源；颜色、组件基础和品牌表达仍以逐科 / whzhuke 设计系统及本项目约定为准。没有匹配建议时明确使用通用 UX 原则，不将不相关搜索结果写成项目规范。
 
-应用图标源仍为 `frontend/app-icon.svg`；PNG/ICO 等衍生尺寸由官方 Tauri CLI 导出，来源与再生成命令记录在 `crates/desktop/icons/PROVENANCE.md`。窗口内使用逐科 W 图形与产品名，不把 Logo 资产色用作状态文字。
+映桥的产品图标为绿色圆角方形底、白色桥拱与薄荷色通道。桌面、托盘、安装包、浏览器标签页、加载页和应用顶栏共用 `frontend/app-icon.svg`。PNG/ICO 等衍生尺寸由官方 Tauri CLI 导出，见[生成说明](crates/desktop/icons/PROVENANCE.md)。
 
 **Key Characteristics:**
 
@@ -387,7 +387,7 @@ Sidecar 的 tonal ramps 是由当前颜色衍生的预览色阶；它们不是�
 
 桌面版使用独立的 34px 应用标题栏，左侧通过 Tauri 拖动区域提供拖动和双击放大，右侧提供最小化、最大化 / 还原和关闭。关闭仍经过宿主既有托盘偏好。浏览器隐藏标题栏，并在页面标题旁显示演示模式。普通内容禁止选取，输入与编辑区保留原生选择。日志和等宽技术值支持选择复制。诊断页可复制或下载筛选结果。
 
-应用标识在浅色和深色中分别使用逐科设计系统的原色、白色文件，使用 2:1 裁切窗口完整呈现 W 图形，标注产品名与逐科 / whzhuke。主题值按 `theme/shadcn-tokens.json` 及 `tokens/tokens.json` 更新至 `frontend/src/theme/tokens.css`，各主题的语义角色与上方颜色表同步维护。
+映桥图标在明暗主题中保持原色，顶栏显示为 36px 正方形，宽度不超过 680px 时缩至 28px。设置的「关于映桥」保留逐科官方 W 图形和署名，使用 2:1 裁切窗口，浅色用原色文件，深色用白色文件。主题值按 `theme/shadcn-tokens.json` 及 `tokens/tokens.json` 更新至 `frontend/src/theme/tokens.css`，各主题的语义角色与上方颜色表同步维护。
 
 桌面采用顶部横向导航与独立内容画布；内容区最大宽度 1660px。顶部固定使用轻玻璃层呈现产品标识、运行总览/资源/诊断/版本导航、服务端确认数量，以及设置、主题、语言和帮助操作。980px 及以下导航移至第二行，680px 及以下压缩工具和留白。标题、工具和工作区留白依据任务调整，控件、表头与记录使用更小步骤。实际间距集中在 CSS 的组件规则中，frontmatter 不假定这些值已经是独立 CSS spacing 变量。
 

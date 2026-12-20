@@ -208,7 +208,7 @@ jobs:
               exit 0
             fi
           else
-            args=(--draft --title "frpc-ui $RELEASE_TAG" --notes-file release-notes.md --target "$GITHUB_SHA")
+            args=(--draft --title "映桥 $RELEASE_TAG" --notes-file release-notes.md --target "$GITHUB_SHA")
             if test "$RELEASE_PRERELEASE" = true; then
               args+=(--prerelease --latest=false)
             else

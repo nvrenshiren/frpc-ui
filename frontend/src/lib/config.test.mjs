@@ -220,6 +220,7 @@ test("sharing retains disabled tunnels but excludes secrets by default and accep
 
 test("exported supervised login and logging policy round trips and incompatible policies are rejected", () => {
   const output = exportProfileToml(profile, [], true);
+  assert.ok(output.startsWith('# 映桥: "本机测试"\n'));
   const document = parse(output);
   assert.equal(document.loginFailExit, false);
   assert.deepEqual({ ...document.log }, {

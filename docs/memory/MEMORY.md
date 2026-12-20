@@ -12,6 +12,7 @@
 
 ## 稳定决策
 
+- 产品名为「映桥」，使用绿色桥拱图标并保留逐科 / whzhuke 署名，见[产品标识](../../PRODUCT.md#产品标识)与[图标来源](../../crates/desktop/icons/PROVENANCE.md)。仓库名和配置交换标识沿用 `frpc-ui`，Windows 安装与旧名称兼容边界见[发布说明](../development/releases.md#构建与验收)。
 - 正式桌面应用位于 `frontend`，领域逻辑位于 `crates/frpc-core` 与 `crates/frpc-versions`。`prototypes/frpc-ui` 是冻结的历史设计原型，不承载生产逻辑。
 - 桌面应用首次启动为空；浏览器模式使用模拟数据。只有 Rust 返回的快照代表桌面运行状态。
 - 由官方 frpc 执行实际穿透。进程存活、服务器登录和隧道注册是不同状态；配置修改只标记待应用，重启应用会中断现有会话。

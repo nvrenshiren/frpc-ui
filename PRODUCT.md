@@ -2,6 +2,10 @@
 
 <!-- impeccable:product-schema 1 -->
 
+## 产品标识
+
+桌面快捷方式和应用内产品名为「映桥」，品牌署名为「逐科 / whzhuke」。中文窗口标题为「映桥 · frpc 隧道管理器」，英文界面保留中文产品名。GitHub 仓库保持 `frpc-ui`，应用标识保持 `com.dawi.frpc-ui`，沿用现有数据目录、JSON 和分享链接格式。
+
 ## Platform
 
 desktop（Tauri 2 WebView）

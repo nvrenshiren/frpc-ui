@@ -2010,6 +2010,19 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+.settings-about .publisher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.settings-about .publisher span {
+  width: 40px;
+  height: 20px;
+  background: url("/whzhuke-white.png") left 42.45% / 160% auto no-repeat;
+}
+:root[data-theme="light"] .settings-about .publisher span {
+  background-image: url("/whzhuke.png");
+}
 .field-label {
   color: var(--foreground);
   font-size: 12px;
@@ -2184,17 +2197,9 @@ h1 {
   gap: 10px;
 }
 .topbar-brand-mark {
-  position: relative;
-  flex: 0 0 50px;
-  height: 25px;
-  overflow: hidden;
-}
-.topbar-brand-mark img {
-  position: absolute;
-  top: -93.4%;
-  left: 0;
-  width: 160%;
-  max-width: none;
+  flex: none;
+  width: 36px;
+  height: 36px;
 }
 .topbar-brand-copy {
   min-width: 0;
@@ -2205,7 +2210,7 @@ h1 {
 .topbar-brand-copy strong {
   font-size: 18px;
   font-weight: 650;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.04em;
 }
 .topbar-brand-copy small {
   margin-top: 4px;
@@ -2988,8 +2993,8 @@ h1 {
     display: none;
   }
   .topbar-brand-mark {
-    flex-basis: 38px;
-    height: 19px;
+    width: 28px;
+    height: 28px;
   }
   .topbar-right {
     gap: 5px;

@@ -16,6 +16,8 @@ import {
   Sun,
 } from "lucide-react";
 import { Toaster } from "sonner";
+import appIcon from "../app-icon.svg";
+import { appTitle, productName } from "@/lib/brand";
 import { useAppStore } from "@/stores/store";
 import { makeProfile, makeTunnel, type Page, type Profile, type Tunnel } from "@/lib/model";
 import { useI18n } from "@/lib/i18n";
@@ -77,6 +79,7 @@ export default function App() {
     document.documentElement.classList.toggle("light", !dark);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+    document.title = appTitle(language);
   }, [dark, language]);
   useEffect(() => {
     if (previousPageRef.current === store.page) return;
@@ -121,8 +124,8 @@ export default function App() {
       <div className="app-shell app-shell-loading">
         <main className="workspace">
           <div className="empty-state" aria-live="polite">
-            <Network size={32} />
-            <h1>{t("frpc 连接工作台", "frpc connection workspace")}</h1>
+            <img src={appIcon} width={40} height={40} draggable={false} alt="" />
+            <h1>{appTitle(language)}</h1>
             {store.loadError ? (
               <>
                 <p role="alert">{store.loadError}</p>
@@ -147,11 +150,9 @@ export default function App() {
       </a>
       <header className="app-topbar">
         <div className="topbar-brand">
-          <span className="topbar-brand-mark">
-            <img src={dark ? "/whzhuke-white.png" : "/whzhuke.png"} draggable={false} alt="" />
-          </span>
+          <img className="topbar-brand-mark" src={appIcon} draggable={false} alt="" />
           <span className="topbar-brand-copy">
-            <strong>frpc-ui</strong>
+            <strong>{productName}</strong>
             <small>逐科 / whzhuke</small>
           </span>
         </div>
@@ -341,8 +342,8 @@ export default function App() {
           <ol>
             <li>
               {t(
-                "工作台查看服务器连接卡片。进入隧道页筛选所属连接，勾选结果后批量启用或停用。",
-                "Review server cards in Workspace. Filter by connection in Tunnels and select results to enable or disable them in bulk.",
+                "在总览查看服务器连接。进入资源中的隧道页，按连接筛选后可批量启用或停用隧道。",
+                "Review connections in Overview. In Resources, open Tunnels and filter by connection to enable or disable tunnels in bulk.",
               )}
             </li>
             <li>

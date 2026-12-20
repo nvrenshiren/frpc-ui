@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 
 const output = "node_modules/.cache/frpc-ui";
 mkdirSync(output, { recursive: true });
-for (const name of ["store", "config", "configDefaults", "browserStore"]) {
+for (const name of ["brand", "store", "config", "configDefaults", "browserStore"]) {
   const folder = name.endsWith("Store") || name === "store" ? "stores" : "lib";
   const bundle = spawnSync(process.execPath, [
     "node_modules/rolldown/bin/cli.mjs", `src/${folder}/${name}.test.mjs`,

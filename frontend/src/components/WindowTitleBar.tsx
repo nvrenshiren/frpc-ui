@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { Copy, Minus, Square, X } from "lucide-react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { toast } from "sonner";
+import { appTitle } from "../lib/brand";
 import { useI18n } from "../lib/i18n";
 import { useAppStore } from "../stores/store";
 
 export function WindowTitleBar() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const [host] = useState(() => getCurrentWindow());
   const [maximized, setMaximized] = useState(false);
   const tray = useAppStore((state) => state.settings.closeToTray);
@@ -33,7 +34,7 @@ export function WindowTitleBar() {
   const close = tray ? t("关闭到托盘", "Close to tray") : t("关闭", "Close");
   return (
     <div className="window-titlebar">
-      <div data-tauri-drag-region>frpc-ui · {t("连接控制台", "Connection console")}</div>
+      <div data-tauri-drag-region>{appTitle(language)}</div>
       <button aria-label={t("最小化", "Minimize")} onClick={() => run(host.minimize())}>
         <Minus size={15} />
       </button>

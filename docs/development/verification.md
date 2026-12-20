@@ -1,6 +1,15 @@
 # 桌面开发验证记录
 
-## 2026-11-16 前端界面检查
+## 2026-12-20 映桥名称与图标
+
+Windows x64 本地工作树，应用版本 0.1.0。以下检查针对改名后的本地预览版。
+
+- `npm test` 通过 45 项，`node --test scripts/release.test.mjs` 通过 14 项。Rust stable 的 workspace fmt、check、test、Clippy 通过，45 项测试通过，5 项依赖网络或真实 frp 二进制的测试按默认设置忽略。
+- `npm run desktop:build` 完成类型检查、前端生产构建、Release EXE 与 NSIS 打包。浏览器演示复核了中英文标题、明暗主题下的图标和署名，以及 390px 和 860px 宽度的导航。
+- 原始 Release EXE、版本化副本与安装包解出的 EXE 均通过 `npm run test:desktop:smoke`。两种 EXE 的六档图标资源与 ICO 一致，程序字节差异仅为 Tauri 包类型标记。便携程序和安装包的版本化副本分别与构建原件的 SHA-256 一致。
+- 未执行实际安装、升级、卸载或系统自启动变更。未验收真实桌面快捷方式和托盘显示。预览版无 Authenticode 和 Tauri 分离签名，未发布。
+
+## 2026-11-16 前端界面检查（改名前）
 
 - `npm run build` 通过，严格 TypeScript 检查与 Vite 构建完成。
 - 浏览器演示模式检查了深色主题下的运行总览、资源切换与设置入口，视口宽度为 1280、768 和 375 CSS px。演示模式不验证真实进程、IPC 或桌面 WebView 行为。

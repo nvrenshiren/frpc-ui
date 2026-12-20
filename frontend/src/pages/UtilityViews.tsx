@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { open } from "@tauri-apps/plugin-dialog";
 import { toast } from "sonner";
+import { productName } from "../lib/brand";
 import { useI18n } from "../lib/i18n";
 import type { AppSettings, LogEntry } from "../lib/model";
 import { useAppStore } from "../stores/store";
@@ -753,7 +754,8 @@ export function SettingsView() {
       </section>
       {desktopHost && <LegacyMigration />}
       <footer className="settings-section settings-about">
-        <h2>{t("关于 frpc-ui", "About frpc-ui")}</h2>
+        <h2>{t(`关于${productName}`, `About ${productName}`)}</h2>
+        <p className="publisher"><span aria-hidden="true" />逐科 / whzhuke</p>
         <p>
           {t(
             desktopHost

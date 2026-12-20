@@ -1,6 +1,6 @@
 # Application icon provenance
 
-All PNG, ICO, ICNS and platform icon derivatives in this directory come from the repository-owned vector source `frontend/app-icon.svg`. The source uses the application's navy and green tokens and a three-node network motif.
+All PNG, ICO, ICNS and platform icon derivatives in this directory come from the repository-owned vector source `frontend/app-icon.svg`. The 映桥 mark uses a white bridge arch and a mint path on a green background. The desktop, tray, NSIS installer, web favicon and application header share this design.
 
 Generated with the installed official Tauri CLI:
 

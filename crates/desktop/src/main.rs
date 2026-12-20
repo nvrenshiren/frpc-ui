@@ -2,7 +2,7 @@
 
 fn main() {
     if let Err(error) = frpc_ui_desktop_lib::run() {
-        eprintln!("Unable to initialize frpc-ui: {error}");
+        eprintln!("Unable to initialize 映桥: {error}");
         std::process::exit(1);
     }
 }

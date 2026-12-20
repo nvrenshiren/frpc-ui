@@ -188,8 +188,8 @@ async function sha256(file) {
   return hash.digest('hex');
 }
 
-function releaseNotes(plan) {
-  return `# frpc-ui ${plan.version}\n\nSource commit / 来源提交: \`${plan.sourceSha}\`\n\n- Windows x64 portable executable and NSIS installer / 便携 EXE 与 NSIS 安装包。\n- CI checks release EXE startup/IPC and a fresh NSIS install; upgrades of existing installations are not yet verified / CI 检查发布 EXE 启动与 IPC 及全新 NSIS 安装，现有安装升级路径尚未验收。\n- Unsigned build / 产物未签名。\n- Requires Microsoft Edge WebView2 Runtime / 需要 WebView2 运行时。\n- Configuration and credentials are stored in plaintext in the application data directory / 配置与凭据以明文保存在应用数据目录。\n- frpc is not bundled; install or import it from the version library / 不附带 frpc，首次使用请在版本库安装或导入。\n`;
+function releaseNotes(plan, productName) {
+  return `# ${productName} ${plan.version}\n\nSource commit / 来源提交: \`${plan.sourceSha}\`\n\n- Windows x64 portable executable and NSIS installer / 便携 EXE 与 NSIS 安装包。\n- CI checks release EXE startup/IPC and a fresh NSIS install; upgrades of existing installations are not yet verified / CI 检查发布 EXE 启动与 IPC 及全新 NSIS 安装，现有安装升级路径尚未验收。\n- Unsigned build / 产物未签名。\n- Requires Microsoft Edge WebView2 Runtime / 需要 WebView2 运行时。\n- Configuration and credentials are stored in plaintext in the application data directory / 配置与凭据以明文保存在应用数据目录。\n- frpc is not bundled; install or import it from the version library / 不附带 frpc，首次使用请在版本库安装或导入。\n`;
 }
 
 export async function packageRelease(root = repositoryRoot) {
@@ -197,7 +197,8 @@ export async function packageRelease(root = repositoryRoot) {
   const plan = checkedPlan(await readJson(root, 'artifacts/release-plan.json'), await readRepositoryVersions(root));
   const portable = await requireExecutable(root, 'target/release/frpc-ui-desktop.exe', 'portable EXE');
   const nsisDirectory = await safePath(root, 'target/release/bundle/nsis');
-  const expectedInstaller = `frpc-ui_${plan.version}_x64-setup.exe`;
+  const { productName } = await readJson(root, 'crates/desktop/tauri.conf.json');
+  const expectedInstaller = `${productName}_${plan.version}_x64-setup.exe`;
   const installers = (await fs.readdir(nsisDirectory).catch((error) => {
     if (error.code === 'ENOENT') throw new Error('Missing NSIS setup executable');
     throw error;
@@ -224,7 +225,7 @@ export async function packageRelease(root = repositoryRoot) {
     const metadataFile = path.join(staging, 'release.json');
     await fs.writeFile(metadataFile, `${JSON.stringify(metadata, null, 2)}\n`);
     await fs.writeFile(path.join(staging, 'SHA256SUMS.txt'), `${assets.map((asset) => `${asset.sha256}  ${asset.filename}\n`).join('')}${await sha256(metadataFile)}  release.json\n`);
-    await fs.writeFile(path.join(staging, 'release-notes.md'), releaseNotes(plan));
+    await fs.writeFile(path.join(staging, 'release-notes.md'), releaseNotes(plan, productName));
     await fs.rename(staging, output);
     return metadata;
   } catch (error) {

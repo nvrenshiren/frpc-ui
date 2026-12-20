@@ -1,4 +1,4 @@
-# frpc-ui 桌面开发
+# 映桥桌面开发
 
 所有命令均在仓库根目录执行。首次使用先运行 `npm run frontend:install`，日常修改后用 `npm run desktop:check` 验证前端和 Rust 的衔接。
 

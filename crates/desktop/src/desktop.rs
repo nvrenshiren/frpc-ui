@@ -45,10 +45,13 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
     let app = builder
         .plugin(tauri_plugin_dialog::init())
-        .plugin(tauri_plugin_autostart::init(
-            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
-            Some(vec!["--autostart"]),
-        ))
+        .plugin(
+            tauri_plugin_autostart::Builder::new()
+                // Keep the existing OS startup entry independent of the display name.
+                .app_name("frpc-ui")
+                .arg("--autostart")
+                .build(),
+        )
         .setup(move |app| {
             let mut data_dir = smoke_data_dir.clone().unwrap_or(app.path().app_data_dir()?);
             if !smoke && cfg!(debug_assertions) {
@@ -69,7 +72,7 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
                 }
             }
             app.manage(service.clone());
-            let show = MenuItem::with_id(app, "show", "显示工作台 / Show", true, None::<&str>)?;
+            let show = MenuItem::with_id(app, "show", "显示映桥 / Show", true, None::<&str>)?;
             let stop =
                 MenuItem::with_id(app, "stop", "停止所有连接 / Stop all", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "退出 / Quit", true, None::<&str>)?;
@@ -78,9 +81,12 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
                 .default_window_icon()
                 .cloned()
                 .ok_or_else(|| std::io::Error::other("App icon is missing"))?;
+            let main_window = app
+                .get_webview_window("main")
+                .ok_or_else(|| std::io::Error::other("Main window is missing"))?;
             TrayIconBuilder::with_id("main-tray")
                 .icon(icon)
-                .tooltip("frpc-ui · 连接工作台")
+                .tooltip(main_window.title()?)
                 .menu(&menu)
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, event| match event.id.as_ref() {
@@ -121,9 +127,7 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
                 || (settings.silent_start
                     && std::env::args().any(|argument| argument == "--autostart"))
             {
-                if let Some(window) = app.get_webview_window("main") {
-                    let _ = window.hide();
-                }
+                let _ = main_window.hide();
             }
             if smoke {
                 let app_handle = app.handle().clone();

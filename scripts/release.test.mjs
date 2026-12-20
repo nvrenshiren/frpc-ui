@@ -23,6 +23,8 @@ async function fixture(t, changes = {}) {
   });
   const current = { ...versions, ...changes };
   await fs.mkdir(path.join(root, 'frontend'), { recursive: true });
+  await fs.mkdir(path.join(root, 'crates/desktop'), { recursive: true });
+  await fs.copyFile(new URL('../crates/desktop/tauri.conf.json', import.meta.url), path.join(root, 'crates/desktop/tauri.conf.json'));
   await fs.mkdir(path.join(root, 'scripts'));
   await fs.copyFile(sourceScript, path.join(root, 'scripts/release.mjs'));
   await fs.writeFile(path.join(root, 'frontend/package.json'), JSON.stringify({ name: 'frpc-ui-desktop', version: current.packageVersion }));
@@ -45,7 +47,7 @@ async function buildFixture(root, { installer = true, version = '0.1.0-dev.42' }
   const portable = Buffer.from('portable test executable\0different bytes');
   const setup = Buffer.from('NSIS fixture executable\0installer bytes');
   await fs.writeFile(path.join(root, 'target/release/frpc-ui-desktop.exe'), portable);
-  if (installer) await fs.writeFile(path.join(root, `target/release/bundle/nsis/frpc-ui_${version}_x64-setup.exe`), setup);
+  if (installer) await fs.writeFile(path.join(root, `target/release/bundle/nsis/映桥_${version}_x64-setup.exe`), setup);
   return { portable, setup };
 }
 
@@ -174,6 +176,7 @@ test('package copies actual bytes, hashes both EXEs and metadata, and records co
   assert.equal(await fs.readFile(path.join(directory, 'SHA256SUMS.txt'), 'utf8'), `${release.assets.map((asset) => `${asset.sha256}  ${asset.filename}\n`).join('')}${digest(metadataBytes)}  release.json\n`);
   assert.deepEqual(JSON.parse(await fs.readFile(path.join(directory, 'release.json'), 'utf8')), release);
   const notes = await fs.readFile(path.join(directory, 'release-notes.md'), 'utf8');
+  assert.ok(notes.startsWith(`# 映桥 ${plan.version}\n`));
   for (const information of [originalSha, 'WebView2', 'plaintext', 'not bundled', 'not yet verified', 'Unsigned']) assert.ok(notes.includes(information));
   assert.equal((await fs.readdir(directory)).length, 5);
   await assert.rejects(packageRelease(root), /already exists/);
@@ -185,8 +188,9 @@ test('missing current NSIS setup fails even if the cache contains older setup ex
   await buildFixture(root, { installer: false });
   await assert.rejects(packageRelease(root), /exactly one NSIS/);
   await assert.rejects(fs.stat(path.join(root, 'artifacts/release')), { code: 'ENOENT' });
-  await fs.writeFile(path.join(root, 'target/release/bundle/nsis/frpc-ui_0.1.0_x64-setup.exe'), 'older stable');
-  await fs.writeFile(path.join(root, 'target/release/bundle/nsis/frpc-ui_0.1.0-dev.41_x64-setup.exe'), 'previous run');
+  await fs.writeFile(path.join(root, 'target/release/bundle/nsis/frpc-ui_0.1.0-dev.42_x64-setup.exe'), 'old product name');
+  await fs.writeFile(path.join(root, 'target/release/bundle/nsis/映桥_0.1.0_x64-setup.exe'), 'older stable');
+  await fs.writeFile(path.join(root, 'target/release/bundle/nsis/映桥_0.1.0-dev.41_x64-setup.exe'), 'previous run');
   await assert.rejects(packageRelease(root), /exactly one NSIS/);
   await assert.rejects(fs.stat(path.join(root, 'artifacts/release')), { code: 'ENOENT' });
 });
@@ -196,8 +200,8 @@ test('package selects only the installer matching the complete current version f
   const plan = createReleasePlan(input, versions);
   await prepareRelease(root, plan, { ci: true });
   const bytes = await buildFixture(root);
-  await fs.writeFile(path.join(root, 'target/release/bundle/nsis/frpc-ui_0.1.0_x64-setup.exe'), 'older stable');
-  await fs.writeFile(path.join(root, 'target/release/bundle/nsis/frpc-ui_0.1.0-dev.41_x64-setup.exe'), 'previous run');
+  await fs.writeFile(path.join(root, 'target/release/bundle/nsis/映桥_0.1.0_x64-setup.exe'), 'older stable');
+  await fs.writeFile(path.join(root, 'target/release/bundle/nsis/映桥_0.1.0-dev.41_x64-setup.exe'), 'previous run');
   const release = await packageRelease(root);
   assert.equal(release.assets[1].sha256, digest(bytes.setup));
   assert.deepEqual(await fs.readFile(path.join(root, 'artifacts/release', release.assets[1].filename)), bytes.setup);

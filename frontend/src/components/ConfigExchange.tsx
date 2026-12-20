@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type ChangeEvent } from "react";
 import { Copy, Download, FileInput, FileUp, LoaderCircle, Upload } from "lucide-react";
 import { toast } from "sonner";
+import { productName } from "../lib/brand";
 import {
   ConfigError,
   createShareUri,
@@ -433,8 +434,8 @@ function ExchangeSession({
             </Field>
             <Field
               label={t(
-                "TOML、JSON 或 frpc-ui 分享链接",
-                "TOML, JSON or a frpc-ui share link",
+                `TOML、JSON 或${productName}分享链接`,
+                `TOML, JSON or a ${productName} share link`,
               )}
               htmlFor="exchange-source"
               error={preview.error}
@@ -582,8 +583,8 @@ function ExchangeSession({
             <p className="field-hint">
               {mode === "share"
                 ? t(
-                    "frp:// 使用 frpc-ui 的结构化分享格式，不支持旧客户端格式。保留停用隧道，导入时需选择已安装版本。",
-                    "frp:// uses frpc-ui’s structured format; legacy formats are not supported. Disabled tunnels are retained. Select an installed version when importing.",
+                    `${productName}的 frp:// 分享链接保留停用隧道。导入时需选择已安装版本，不支持旧客户端格式。`,
+                    `${productName} frp:// links retain disabled tunnels. Select an installed version when importing. Legacy client formats are not supported.`,
                   )
                 : mode === "json-export"
                   ? t(

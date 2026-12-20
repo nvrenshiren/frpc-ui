@@ -17,7 +17,11 @@ Linux 执行 Rust 格式检查、领域测试和 Clippy；Windows 执行前端�
 
 Windows x64 生成 NSIS 安装包及直接运行的 EXE，检查/安装 Microsoft WebView2 Runtime，执行真实 Release WebView 启动、首次快照 IPC、三秒存活和退出检查。打包后的 EXE 再次验证，并在临时目录静默安装 NSIS 后检查安装的 EXE。任何检查失败都会阻止发布；Fresh install 检查不代表已有安装升级/卸载已经验收。
 
-发布附件包含：
+产品名和桌面快捷方式为「映桥」。打包脚本按 Tauri 的 `productName` 和完整版本匹配 `映桥_<版本>_x64-setup.exe`。GitHub 仓库和下载附件保留 `frpc-ui` 前缀。
+
+Windows 默认安装目录和卸载项随产品名改变，旧版可能与映桥并存。数据目录仍由 `com.dawi.frpc-ui` 确定，卸载旧版时请保留应用数据。开机启动注册名沿用 `frpc-ui`，若旧记录指向旧路径，可在映桥中关闭后重新开启。卸载映桥时仅在该记录与本安装目录的启动命令匹配时清理，更新模式保留记录。
+
+发布附件包括以下文件。
 
 - `frpc-ui-<版本>-windows-x64.exe`：直接运行的应用，使用系统 WebView2。
 - `frpc-ui-<版本>-windows-x64-setup.exe`：当前用户 NSIS 安装包，可安装缺失的 WebView2（需要联网）。
