@@ -1,14 +1,18 @@
-# frpc-ui
+# 映桥 (frpc-ui)
 
 [简体中文](README.md) · [Desktop layout and build commands](docs/development/desktop.md)
 
-A multi-connection frpc desktop workspace built with **Tauri 2, Rust and React**. Its visual system follows the 逐科 / whzhuke design system and its internal COHESION theme configuration; it uses the React stack validated by scoopUI and focuses on dense tunnel lists and batch maintenance.
+映桥 (frpc-ui) is a Windows x64 desktop tool by whzhuke for managing frpc. Find a tunnel and check three separate states: the local process, server login and tunnel registration. Start or stop multiple connections together and retry just the ones that failed.
+
+[Download a prerelease](https://github.com/nvrenshiren/frpc-ui/releases) · [Check frpc compatibility](docs/frpc-version-configuration.md)
+
+The app uses Tauri 2, Rust and React. The repository, configuration format and existing downloads retain the `frpc-ui` name.
 
 The real desktop implementation lives in `frontend` and `crates/desktop`; `prototypes/frpc-ui` is retained only as a historical design prototype. The app manages official frpc binaries rather than implementing the frp protocol. Windows x64 builds, verified scope and remaining checks are documented in the [verification record](docs/development/verification.md).
 
 ## Run the desktop app
 
-Download Windows x64 builds from [GitHub Releases](https://github.com/nvrenshiren/frpc-ui/releases): executable, NSIS installer and SHA-256 checksums. Every push to `main` builds and publishes a separate prerelease; `vX.Y.Z` tags publish stable versions. Publication waits for tests and actual packaged startup checks. See [release documentation](docs/development/releases.md) and [Actions](https://github.com/nvrenshiren/frpc-ui/actions/workflows/ci.yml). Builds are currently unsigned; in-app updates are not implemented.
+Download Windows x64 builds from [GitHub Releases](https://github.com/nvrenshiren/frpc-ui/releases): executable, NSIS installer and SHA-256 checksums. The default branch release workflow produces prereleases. `vX.Y.Z` tags publish stable versions. Publication waits for tests and actual packaged startup checks. See [release documentation](docs/development/releases.md) and [Actions](https://github.com/nvrenshiren/frpc-ui/actions/workflows/ci.yml). Builds are currently unsigned; in-app updates are not implemented.
 
 Development uses Node.js 24, npm, the Rust MSVC toolchain (MSRV 1.90), Microsoft C++ Build Tools and WebView2. See the [official Tauri prerequisites](https://v2.tauri.app/start/prerequisites/#windows).
 

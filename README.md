@@ -1,14 +1,18 @@
-# frpc-ui
+# 映桥 (frpc-ui)
 
 [English](README.en.md) · [桌面目录、开发命令与编译配置](docs/development/desktop.md)
 
-使用 **Tauri 2 + Rust + React** 的多连接 frpc 桌面管理工作台。界面遵循逐科 / whzhuke 设计系统及其 COHESION 内部主题配置，面向高密度隧道检索与批量维护；技术栈采用 scoopUI 项目验证过的 React 生态。
+映桥是逐科 / whzhuke 为 Windows x64 开发的 frpc 桌面工具。搜到一条隧道后，可以分开查看进程是否运行、服务器是否登录成功、隧道是否注册。批量启停多组连接后，只需重试失败的项目。
+
+[下载预发行版](https://github.com/nvrenshiren/frpc-ui/releases) · [首次使用](#首次使用) · [核对 frpc 版本](docs/frpc-version-configuration.md)
+
+应用基于 Tauri 2、Rust 和 React。仓库、配置交换标识与已发布的安装包保留 `frpc-ui` 名称。
 
 真实桌面实现位于 `frontend` 和 `crates/desktop`；`prototypes/frpc-ui` 仅作历史设计原型。应用管理官方 frpc 二进制，不重写 frp 协议。Windows x64 发布、验证范围与未覆盖的验收见[验证记录](docs/development/verification.md)。
 
 ## 运行桌面应用
 
-Windows x64 下载见 [GitHub Releases](https://github.com/nvrenshiren/frpc-ui/releases)：提供直接运行的 EXE、NSIS 安装包和 SHA-256 校验清单。每次推送 `main` 自动编译并发布预发布版；`vX.Y.Z` 标签发布正式版。全部测试及真实启动检查通过后才发布，详见[自动发布说明](docs/development/releases.md)和 [Actions](https://github.com/nvrenshiren/frpc-ui/actions/workflows/ci.yml)。当前产物未签名，应用内自动更新尚未实现。
+Windows x64 下载见 [GitHub Releases](https://github.com/nvrenshiren/frpc-ui/releases)：提供直接运行的 EXE、NSIS 安装包和 SHA-256 校验清单。默认分支的发布流程生成预发行版。`vX.Y.Z` 标签发布正式版。全部测试及真实启动检查通过后才发布，详见[自动发布说明](docs/development/releases.md)和 [Actions](https://github.com/nvrenshiren/frpc-ui/actions/workflows/ci.yml)。当前产物未签名，应用内自动更新尚未实现。
 
 开发环境使用 Node.js 24、npm、Rust MSVC 工具链（MSRV 1.90）、Microsoft C++ Build Tools 与 WebView2。系统依赖安装方法见 [Tauri 官方说明](https://v2.tauri.app/start/prerequisites/#windows)。
 
