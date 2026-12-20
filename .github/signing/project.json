@@ -1,0 +1,11 @@
+{
+  "repo": "nvrenshiren/frpc-ui",
+  "name": "映桥",
+  "app": "frpc-ui-desktop.exe",
+  "bin": "frpc-ui-{0}-windows-x64.exe",
+  "setup": "frpc-ui-{0}-windows-x64-setup.exe",
+  "pub": ".github/signing/tauri.pub",
+  "branch": "main",
+  "preview": true,
+  "zip": ""
+}

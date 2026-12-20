@@ -16,7 +16,7 @@ The real desktop implementation lives in `frontend` and `crates/desktop`; `proto
 
 ## Run the desktop app
 
-Download Windows x64 builds from [GitHub Releases](https://github.com/nvrenshiren/frpc-ui/releases): executable, NSIS installer and SHA-256 checksums. The default branch release workflow produces prereleases. `vX.Y.Z` tags publish stable versions. Publication waits for tests and actual packaged startup checks. See [release documentation](docs/development/releases.md) and [Actions](https://github.com/nvrenshiren/frpc-ui/actions/workflows/ci.yml). Builds are currently unsigned; in-app updates are not implemented.
+Download Windows x64 builds from [GitHub Releases](https://github.com/nvrenshiren/frpc-ui/releases): executable, NSIS installer and SHA-256 checksums. The default branch release workflow produces prereleases. `vX.Y.Z` tags publish stable versions. Publication waits for tests and actual packaged startup checks. See [release documentation](docs/development/releases.md) and [Actions](https://github.com/nvrenshiren/frpc-ui/actions/workflows/ci.yml). Existing downloads are unsigned. New releases are blocked until the Windows certificate is ready and all [signing checks](docs/code-signing.md) pass. In-app updates are unavailable.
 
 Development uses Node.js 24, npm, the Rust MSVC toolchain (MSRV 1.90), Microsoft C++ Build Tools and WebView2. See the [official Tauri prerequisites](https://v2.tauri.app/start/prerequisites/#windows).
 

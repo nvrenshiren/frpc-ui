@@ -1,0 +1,10 @@
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true"/>
+  </parameters>
+  <zip-file>
+    <pe-file path="frpc-ui-desktop.exe" product-name="映桥" product-version="${version}" file-version="${version}">
+      <authenticode-sign description="映桥" description-url="https://github.com/nvrenshiren/frpc-ui"/>
+    </pe-file>
+  </zip-file>
+</artifact-configuration>
